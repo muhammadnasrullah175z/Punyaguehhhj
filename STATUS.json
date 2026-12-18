@@ -16,13 +16,14 @@
  ],
  "tahap_berikutnya": "render di GitHub Actions (repo public) — jalankan workflow render-pinisi",
  "tahap_belum": [],
- "frame_sudah_render": [],
- "frame_belum_render": [
+ "frame_sudah_render": [
   [
    1,
    1920
   ]
  ],
- "status_render": "BELUM",
- "catatan": "Paket siap-render. Belum dirender: belum ada MP4. Butuh secret ELEVENLABS_API_KEY di repo public."
+ "frame_belum_render": [],
+ "status_render": "SELESAI",
+ "catatan": "Paket siap-render. Belum dirender: belum ada MP4. Butuh secret ELEVENLABS_API_KEY di repo public.",
+ "run_terakhir": "50292649060"
 }
