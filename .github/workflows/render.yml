@@ -1,0 +1,98 @@
+name: render-railroad-spike
+
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "Cycles samples per pixel"
+        default: "12"
+  push:
+    paths: ["scripts/**", ".github/workflows/render.yml"]
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FRAMES: 150
+  JOBS: 20            # GitHub Free/Pro: maks. 20 job berjalan bersamaan
+  BLENDER_VERSION: "4.2.5"
+  BLENDER_URL: "https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        # 20 job paralel (batas konkurensi akun GitHub Free) x 7–8 frame = 150 frame
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System libraries for headless Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+
+      - name: Cache Blender
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: blender
+          key: blender-${{ env.BLENDER_VERSION }}
+
+      - name: Download Blender
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          curl -sL "$BLENDER_URL" -o blender.tar.xz
+          mkdir blender && tar -xf blender.tar.xz -C blender --strip-components=1
+
+      - name: Render frames
+        run: |
+          # bagi rata: 10 job x 8 frame + 10 job x 7 frame = 150
+          C=${{ matrix.chunk }}; BASE=$(( FRAMES / JOBS )); REM=$(( FRAMES % JOBS ))
+          if [ $C -lt $REM ]; then START=$(( C * (BASE + 1) + 1 )); COUNT=$(( BASE + 1 ))
+          else START=$(( REM * (BASE + 1) + (C - REM) * BASE + 1 )); COUNT=$BASE; fi
+          END=$(( START + COUNT - 1 ))
+          echo "Rendering frames $START-$END"
+          nproc
+          ./blender/blender -b -noaudio -P scripts/scene.py -- \
+            --out out --start $START --end $END --samples ${{ github.event.inputs.samples || '12' }}
+          ls out/frames | wc -l
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk }}
+          if-no-files-found: ignore
+          path: out/frames/*.png
+          retention-days: 7
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - name: Encode MP4 (H.264, 1080x1920, 30 fps)
+        run: |
+          ls frames | wc -l
+          ffmpeg -y -framerate 30 -start_number 1 -i frames/f_%04d.png \
+            -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -profile:v high \
+            -vf "scale=1080:1920:flags=lanczos" -r 30 -movflags +faststart railroad-spike.mp4
+      - name: Quality control
+        run: bash tools/qc.sh railroad-spike.mp4 frames | tee qc_report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: railroad-spike-mp4
+          path: |
+            railroad-spike.mp4
+            qc_report.txt
