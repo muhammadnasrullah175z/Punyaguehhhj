@@ -1,0 +1,6 @@
+{
+ "model_id": "music_v1",
+ "music_length_ms": 64000,
+ "force_instrumental": true,
+ "prompt": "Tense cinematic orchestral underscore for a 64 second short documentary about a traditional Indonesian wooden sailing ship in a storm. 0-6s: dark pulsing low strings and taiko hits. 6-20s: lighter curious plucked strings with subtle Indonesian kecapi and gamelan colour at a shipyard. 20-40s: building suspense, ticking percussion, rising strings. 40-52s: full storm climax, big drums, brass, choir. 52-64s: release, warm hopeful strings and soft gamelan, gentle ending."
+}

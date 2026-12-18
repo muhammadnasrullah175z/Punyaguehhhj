@@ -1,98 +1,143 @@
-name: render-railroad-spike
+name: render-pinisi
 
 on:
   workflow_dispatch:
     inputs:
-      samples:
-        description: "Cycles samples per pixel"
-        default: "12"
+      potongan:
+        description: "Nomor potongan yang dirender ulang, pisah koma (kosong = semua 96)"
+        default: ""
+      run_sebelumnya:
+        description: "ID run sebelumnya untuk mengambil artifact frame yang sudah jadi (untuk LANJUTKAN)"
+        default: ""
   push:
-    paths: ["scripts/**", ".github/workflows/render.yml"]
+    paths: ["mulai_render.txt"]
 
-concurrency:
-  group: render-${{ github.ref }}
-  cancel-in-progress: true
+permissions:
+  contents: write
+  actions: read
 
 env:
-  FRAMES: 150
-  JOBS: 20            # GitHub Free/Pro: maks. 20 job berjalan bersamaan
-  BLENDER_VERSION: "4.2.5"
-  BLENDER_URL: "https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz"
+  PYTHON_VERSION: "3.13"
+  BPY_VERSION: "5.3.1"
 
 jobs:
-  render:
+  siapkan:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          m = json.load(open("manifest.json"))
+          pilih = [int(x) for x in "${{ github.event.inputs.potongan }}".split(",") if x.strip()]
+          ch = [c for c in m["potongan"] if not pilih or c["id"] in pilih]
+          print("matrix=" + json.dumps({"include": ch}))
+          PY
+
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Narasi v3, SFX, musik (ElevenLabs)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 audio/buat_audio.py --keluar audio/hasil
+      - name: Mixing + subtitle
+        run: python3 audio/campur_audio.py --hasil audio/hasil --keluar audio/mix_final.wav --ass audio/subtitle.ass
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio
+          path: |
+            audio/hasil
+            audio/mix_final.wav
+            audio/subtitle.ass
+
+  render:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       max-parallel: 20
-      matrix:
-        # 20 job paralel (batas konkurensi akun GitHub Free) x 7–8 frame = 150 frame
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+      matrix: ${{ fromJson(needs.siapkan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: System libraries for headless Blender
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
-
-      - name: Cache Blender
-        id: cache-blender
-        uses: actions/cache@v4
+      - uses: actions/setup-python@v5
         with:
-          path: blender
-          key: blender-${{ env.BLENDER_VERSION }}
-
-      - name: Download Blender
-        if: steps.cache-blender.outputs.cache-hit != 'true'
-        run: |
-          curl -sL "$BLENDER_URL" -o blender.tar.xz
-          mkdir blender && tar -xf blender.tar.xz -C blender --strip-components=1
-
-      - name: Render frames
-        run: |
-          # bagi rata: 10 job x 8 frame + 10 job x 7 frame = 150
-          C=${{ matrix.chunk }}; BASE=$(( FRAMES / JOBS )); REM=$(( FRAMES % JOBS ))
-          if [ $C -lt $REM ]; then START=$(( C * (BASE + 1) + 1 )); COUNT=$(( BASE + 1 ))
-          else START=$(( REM * (BASE + 1) + (C - REM) * BASE + 1 )); COUNT=$BASE; fi
-          END=$(( START + COUNT - 1 ))
-          echo "Rendering frames $START-$END"
-          nproc
-          ./blender/blender -b -noaudio -P scripts/scene.py -- \
-            --out out --start $START --end $END --samples ${{ github.event.inputs.samples || '12' }}
-          ls out/frames | wc -l
-
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Pustaka sistem untuk Blender headless
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libxxf86vm1 libxfixes3 libegl1
+      - name: Pasang Blender (bpy) ${{ env.BPY_VERSION }}
+        run: pip install bpy==${{ env.BPY_VERSION }}
+      - name: Render frame ${{ matrix.awal }}-${{ matrix.akhir }} (Cycles CPU)
+        run: python blender/render_potongan.py -- --awal ${{ matrix.awal }} --akhir ${{ matrix.akhir }} --keluar keluaran/frame
       - uses: actions/upload-artifact@v4
         with:
-          name: frames-${{ matrix.chunk }}
-          if-no-files-found: ignore
-          path: out/frames/*.png
-          retention-days: 7
+          name: frame-${{ matrix.id }}
+          path: keluaran/frame/*.png
+          retention-days: 14
 
-  assemble:
-    needs: render
+  gabung:
+    needs: [render, audio]
+    if: ${{ always() && needs.audio.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - uses: actions/download-artifact@v4
         with:
-          pattern: frames-*
-          path: frames
+          pattern: frame-*
+          path: keluaran/frame
           merge-multiple: true
-      - name: Encode MP4 (H.264, 1080x1920, 30 fps)
-        run: |
-          ls frames | wc -l
-          ffmpeg -y -framerate 30 -start_number 1 -i frames/f_%04d.png \
-            -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -profile:v high \
-            -vf "scale=1080:1920:flags=lanczos" -r 30 -movflags +faststart railroad-spike.mp4
-      - name: Quality control
-        run: bash tools/qc.sh railroad-spike.mp4 frames | tee qc_report.txt
-      - uses: actions/upload-artifact@v4
+      - name: Ambil frame dari run sebelumnya (LANJUTKAN)
+        if: ${{ github.event.inputs.run_sebelumnya != '' }}
+        uses: actions/download-artifact@v4
         with:
-          name: railroad-spike-mp4
+          pattern: frame-*
+          path: keluaran/frame_lama
+          merge-multiple: true
+          run-id: ${{ github.event.inputs.run_sebelumnya }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Lengkapi frame lama
+        if: ${{ github.event.inputs.run_sebelumnya != '' }}
+        run: cp -n keluaran/frame_lama/*.png keluaran/frame/ || true
+      - uses: actions/download-artifact@v4
+        with:
+          name: audio
+          path: audio
+      - name: Gabung + quality control
+        id: qc
+        run: python3 gabung/gabung.py --frame keluaran/frame --audio audio/mix_final.wav --ass audio/subtitle.ass --keluar keluaran/pinisi_final.mp4 --laporan keluaran/laporan_qc.md
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: video-final
           path: |
-            railroad-spike.mp4
-            qc_report.txt
+            keluaran/pinisi_final.mp4
+            keluaran/laporan_qc.md
+      - name: Perbarui STATUS.json
+        if: ${{ always() }}
+        run: |
+          python3 - <<'PY'
+          import json, os, glob
+          s = json.load(open("STATUS.json"))
+          ada = {int(os.path.basename(f)[6:10]) for f in glob.glob("keluaran/frame/frame_*.png")}
+          def rentang(xs):
+              xs = sorted(xs); out = []
+              for x in xs:
+                  if out and x == out[-1][1] + 1: out[-1][1] = x
+                  else: out.append([x, x])
+              return out
+          s["frame_sudah_render"] = rentang(ada)
+          s["frame_belum_render"] = rentang(set(range(1, 1921)) - ada)
+          ok = os.path.exists("keluaran/pinisi_final.mp4") and "${{ steps.qc.outcome }}" == "success"
+          s["status_render"] = "SELESAI" if ok else "BELUM"
+          s["run_terakhir"] = "${{ github.run_id }}"
+          json.dump(s, open("STATUS.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add STATUS.json && git commit -m "STATUS: hasil run ${{ github.run_id }}" && git push || true

@@ -1,0 +1,212 @@
+[
+ {
+  "id": "badai_latar",
+  "prompt": "heavy ocean storm ambience, howling wind, rain on wooden deck, waves crashing",
+  "frame": 1,
+  "durasi_detik": 22,
+  "volume": 0.55
+ },
+ {
+  "id": "petir0",
+  "prompt": "close violent thunder crack followed by rolling thunder",
+  "frame": 9,
+  "durasi_detik": 4,
+  "volume": 0.9
+ },
+ {
+  "id": "petir1",
+  "prompt": "close violent thunder crack followed by rolling thunder",
+  "frame": 38,
+  "durasi_detik": 4,
+  "volume": 0.9
+ },
+ {
+  "id": "kayu_derit",
+  "prompt": "old wooden ship creaking under strain",
+  "frame": 55,
+  "durasi_detik": 3,
+  "volume": 0.7
+ },
+ {
+  "id": "papan_patah",
+  "prompt": "wooden planks snapping and iron nails clinking as hull breaks",
+  "frame": 150,
+  "durasi_detik": 3,
+  "volume": 0.9
+ },
+ {
+  "id": "petir2",
+  "prompt": "close violent thunder crack followed by rolling thunder",
+  "frame": 153,
+  "durasi_detik": 4,
+  "volume": 0.9
+ },
+ {
+  "id": "whoosh1",
+  "prompt": "fast cinematic whoosh transition",
+  "frame": 180,
+  "durasi_detik": 1.2,
+  "volume": 0.8
+ },
+ {
+  "id": "pantai",
+  "prompt": "calm tropical beach ambience, gentle waves, seagulls, distant hammering on wood",
+  "frame": 187,
+  "durasi_detik": 28,
+  "volume": 0.5
+ },
+ {
+  "id": "gergaji",
+  "prompt": "hand saw cutting wood, rhythmic",
+  "frame": 259,
+  "durasi_detik": 3,
+  "volume": 0.6
+ },
+ {
+  "id": "langkah_paku",
+  "prompt": "footsteps on sand with iron nails rattling on a tray",
+  "frame": 451,
+  "durasi_detik": 2.5,
+  "volume": 0.7
+ },
+ {
+  "id": "dengung",
+  "prompt": "low ominous cinematic drone hit",
+  "frame": 523,
+  "durasi_detik": 2.5,
+  "volume": 0.8
+ },
+ {
+  "id": "gelembung",
+  "prompt": "underwater bubbles and soft fizzing",
+  "frame": 583,
+  "durasi_detik": 2.5,
+  "volume": 0.6
+ },
+ {
+  "id": "retak",
+  "prompt": "wood slowly cracking from inside, tense",
+  "frame": 649,
+  "durasi_detik": 2.6,
+  "volume": 0.8
+ },
+ {
+  "id": "bor",
+  "prompt": "traditional hand bow drill boring into hardwood",
+  "frame": 727,
+  "durasi_detik": 2.2,
+  "volume": 0.7
+ },
+ {
+  "id": "tok0",
+  "prompt": "single hard wooden mallet knock on a wooden peg",
+  "frame": 802,
+  "durasi_detik": 0.7,
+  "volume": 1.0
+ },
+ {
+  "id": "tok1",
+  "prompt": "single hard wooden mallet knock on a wooden peg",
+  "frame": 821,
+  "durasi_detik": 0.7,
+  "volume": 1.0
+ },
+ {
+  "id": "tok2",
+  "prompt": "single hard wooden mallet knock on a wooden peg",
+  "frame": 841,
+  "durasi_detik": 0.7,
+  "volume": 1.0
+ },
+ {
+  "id": "serat",
+  "prompt": "fibrous bark being pressed into a wooden seam",
+  "frame": 919,
+  "durasi_detik": 2,
+  "volume": 0.6
+ },
+ {
+  "id": "whoosh2",
+  "prompt": "fast cinematic whoosh transition",
+  "frame": 1068,
+  "durasi_detik": 1.2,
+  "volume": 0.8
+ },
+ {
+  "id": "siraman",
+  "prompt": "bucket of water splashing onto wooden planks",
+  "frame": 1152,
+  "durasi_detik": 1.8,
+  "volume": 0.9
+ },
+ {
+  "id": "meresap",
+  "prompt": "water soaking into wood, subtle creaks",
+  "frame": 1191,
+  "durasi_detik": 2.4,
+  "volume": 0.6
+ },
+ {
+  "id": "badai_latar2",
+  "prompt": "heavy ocean storm ambience, howling wind, rain, huge waves",
+  "frame": 1267,
+  "durasi_detik": 15,
+  "volume": 0.6
+ },
+ {
+  "id": "kunci",
+  "prompt": "satisfying deep wooden click lock, cinematic impact",
+  "frame": 1307,
+  "durasi_detik": 1.2,
+  "volume": 1.0
+ },
+ {
+  "id": "kayu_lentur",
+  "prompt": "long deep wooden hull groan flexing under waves",
+  "frame": 1327,
+  "durasi_detik": 2.5,
+  "volume": 0.8
+ },
+ {
+  "id": "petir3",
+  "prompt": "close violent thunder crack followed by rolling thunder",
+  "frame": 1357,
+  "durasi_detik": 4,
+  "volume": 0.9
+ },
+ {
+  "id": "patah2",
+  "prompt": "planks shattering and metal nails snapping off",
+  "frame": 1427,
+  "durasi_detik": 2.5,
+  "volume": 0.9
+ },
+ {
+  "id": "ombak_raksasa",
+  "prompt": "gigantic wave crashing, massive cinematic impact",
+  "frame": 1501,
+  "durasi_detik": 4,
+  "volume": 1.0
+ },
+ {
+  "id": "laut_tenang",
+  "prompt": "calm morning sea, gentle lapping waves, seagulls",
+  "frame": 1567,
+  "durasi_detik": 12,
+  "volume": 0.5
+ },
+ {
+  "id": "petir4",
+  "prompt": "close violent thunder crack followed by rolling thunder",
+  "frame": 1576,
+  "durasi_detik": 4,
+  "volume": 0.9
+ },
+ {
+  "id": "petir5",
+  "prompt": "close violent thunder crack followed by rolling thunder",
+  "frame": 1614,
+  "durasi_detik": 4,
+  "volume": 0.9
+ }
+]

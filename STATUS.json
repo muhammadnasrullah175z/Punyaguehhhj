@@ -1,0 +1,28 @@
+{
+ "proyek": "video-02",
+ "konsep": "Kenapa Kapal Pinisi Tidak Butuh Paku (tegang)",
+ "durasi_detik": 64,
+ "fps": 30,
+ "total_frame": 1920,
+ "jumlah_shot": 27,
+ "tahap_selesai": [
+  "a_analisis",
+  "b_profil",
+  "c_storyboard",
+  "d_bpy",
+  "e_audio",
+  "f_workflow",
+  "g_gabung_qc"
+ ],
+ "tahap_berikutnya": "render di GitHub Actions (repo public) — jalankan workflow render-pinisi",
+ "tahap_belum": [],
+ "frame_sudah_render": [],
+ "frame_belum_render": [
+  [
+   1,
+   1920
+  ]
+ ],
+ "status_render": "BELUM",
+ "catatan": "Paket siap-render. Belum dirender: belum ada MP4. Butuh secret ELEVENLABS_API_KEY di repo public."
+}

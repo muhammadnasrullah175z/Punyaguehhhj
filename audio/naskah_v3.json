@@ -1,0 +1,170 @@
+{
+ "model_id": "eleven_v3",
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "language_code": "id",
+ "catatan": "Narator tunggal, bahasa Indonesia, tempo cepat & ekspresif. Tag dalam [] adalah audio tag ElevenLabs v3.",
+ "baris": [
+  {
+   "shot": 1,
+   "frame": 1,
+   "batas_frame": 54,
+   "teks": "[tense] [low voice] Badai ini bisa merobek kapal mana pun…"
+  },
+  {
+   "shot": 2,
+   "frame": 55,
+   "batas_frame": 120,
+   "teks": "…tapi kapal ini tidak punya satu paku pun."
+  },
+  {
+   "shot": 3,
+   "frame": 121,
+   "batas_frame": 186,
+   "teks": "[whispers] Lalu kenapa kapal berpaku yang lebih dulu hancur?"
+  },
+  {
+   "shot": 4,
+   "frame": 187,
+   "batas_frame": 258,
+   "teks": "[calm] Mundur ke pantai Tana Beru, Bulukumba."
+  },
+  {
+   "shot": 5,
+   "frame": 259,
+   "batas_frame": 324,
+   "teks": "Di sini pinisi dibangun tanpa gambar kerja."
+  },
+  {
+   "shot": 6,
+   "frame": 325,
+   "batas_frame": 390,
+   "teks": "Sang panrita lopi menyusun lambung lebih dulu…"
+  },
+  {
+   "shot": 7,
+   "frame": 391,
+   "batas_frame": 450,
+   "teks": "…baru rangkanya dipasang belakangan."
+  },
+  {
+   "shot": 8,
+   "frame": 451,
+   "batas_frame": 522,
+   "teks": "[curious] Daeng, kenapa tidak pakai paku saja?"
+  },
+  {
+   "shot": 9,
+   "frame": 523,
+   "batas_frame": 582,
+   "teks": "[serious] Laut punya gigi untuk besi."
+  },
+  {
+   "shot": 10,
+   "frame": 583,
+   "batas_frame": 648,
+   "teks": "Air asin membuat besi berkarat…"
+  },
+  {
+   "shot": 11,
+   "frame": 649,
+   "batas_frame": 726,
+   "teks": "[tense] karat mengembang, dan kayu di sekitarnya retak dari dalam."
+  },
+  {
+   "shot": 12,
+   "frame": 727,
+   "batas_frame": 792,
+   "teks": "Jadi papan disambung dengan pasak."
+  },
+  {
+   "shot": 13,
+   "frame": 793,
+   "batas_frame": 852,
+   "teks": "[emphatic] Pasak dari kayu besi… ulin."
+  },
+  {
+   "shot": 14,
+   "frame": 853,
+   "batas_frame": 924,
+   "teks": "Pasak menembus dua papan sekaligus, tersembunyi di dalam."
+  },
+  {
+   "shot": 15,
+   "frame": 925,
+   "batas_frame": 984,
+   "teks": "Celahnya disumpal serat kulit kayu."
+  },
+  {
+   "shot": 16,
+   "frame": 985,
+   "batas_frame": 1062,
+   "teks": "[awed] Ribuan pasak… tanpa satu logam pun."
+  },
+  {
+   "shot": 17,
+   "frame": 1063,
+   "batas_frame": 1122,
+   "teks": "[skeptical] Tapi kayu kan bisa bergeser?"
+  },
+  {
+   "shot": 18,
+   "frame": 1123,
+   "batas_frame": 1188,
+   "teks": "[chuckles] Justru itu rahasianya."
+  },
+  {
+   "shot": 19,
+   "frame": 1189,
+   "batas_frame": 1260,
+   "teks": "Saat basah, kayu mengembang…"
+  },
+  {
+   "shot": 20,
+   "frame": 1261,
+   "batas_frame": 1338,
+   "teks": "[excited] …pasak dan papan saling mengunci makin rapat!"
+  },
+  {
+   "shot": 21,
+   "frame": 1339,
+   "batas_frame": 1398,
+   "teks": "[tense] [fast] Kembali ke badai!"
+  },
+  {
+   "shot": 22,
+   "frame": 1399,
+   "batas_frame": 1470,
+   "teks": "Lambung pinisi melentur mengikuti ombak…"
+  },
+  {
+   "shot": 23,
+   "frame": 1471,
+   "batas_frame": 1542,
+   "teks": "[urgent] …sementara sambungan berpaku yang kaku justru patah!"
+  },
+  {
+   "shot": 24,
+   "frame": 1543,
+   "batas_frame": 1638,
+   "teks": "[shouting] Ombak terbesar datang!"
+  },
+  {
+   "shot": 25,
+   "frame": 1639,
+   "batas_frame": 1716,
+   "teks": "[relieved] Dan pinisi tetap utuh."
+  },
+  {
+   "shot": 26,
+   "frame": 1717,
+   "batas_frame": 1794,
+   "teks": "[warm] Kayu tidak melawan laut. Ia bersahabat dengannya."
+  },
+  {
+   "shot": 27,
+   "frame": 1795,
+   "batas_frame": 1920,
+   "teks": "[whispers] Itulah kenapa pinisi tidak butuh paku."
+  }
+ ]
+}
