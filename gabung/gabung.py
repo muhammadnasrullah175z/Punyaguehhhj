@@ -38,7 +38,11 @@ def main():
     # fade putih di akhir shot 24 (klimaks) -> masuk shot 25
     s24 = r["shot"][23]
     tA = s24["frame_akhir"] / 30 - 0.2
-    vf = (f"fade=t=out:st={tA:.3f}:d=0.2:color=white,fade=t=in:st={tA + 0.2:.3f}:d=0.35:color=white,"
+    tB = tA + 0.2
+    # 'enable' wajib: tanpa itu fade-out membuat semua frame SETELAH tB putih dan
+    # fade-in membuat semua frame SEBELUM tB putih -> seluruh video putih.
+    vf = (f"fade=t=out:st={tA:.3f}:d=0.2:color=white:enable='lt(t,{tB:.3f})',"
+          f"fade=t=in:st={tB:.3f}:d=0.35:color=white:enable='gte(t,{tB:.3f})',"
           f"ass={a.ass},format=yuv420p")
     os.makedirs(os.path.dirname(a.keluar) or ".", exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30",
@@ -53,6 +57,9 @@ def main():
     bd = subprocess.run(["ffmpeg", "-i", a.keluar, "-vf", "blackdetect=d=0.3:pix_th=0.05", "-an", "-f", "null", "-"],
                         capture_output=True, text=True).stderr
     hitam = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", bd)
+    wd = subprocess.run(["ffmpeg", "-i", a.keluar, "-vf", "negate,blackdetect=d=0.6:pix_th=0.05", "-an", "-f", "null", "-"],
+                        capture_output=True, text=True).stderr
+    putih = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", wd)
     vol = subprocess.run(["ffmpeg", "-i", a.keluar, "-af", "volumedetect", "-vn", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     mean = re.search(r"mean_volume: ([-\d.]+)", vol)
@@ -65,6 +72,7 @@ def main():
         (f"Durasi ±{total / 30:.0f} dtk", abs(dur - total / 30) < 0.2, f"{dur:.2f} dtk"),
         ("Jumlah frame", int(v.get("nb_frames", 0)) == total, v.get("nb_frames")),
         ("Tanpa layar hitam >0,3 dtk", not hitam, str(hitam) if hitam else "tidak ada"),
+        ("Tanpa layar putih >0,6 dtk", not putih, str(putih) if putih else "tidak ada"),
         ("Audio tidak clipping", peak and float(peak.group(1)) <= -0.1, peak.group(1) + " dB" if peak else "-"),
     ]
     with open(a.laporan, "w", encoding="utf-8") as f:
