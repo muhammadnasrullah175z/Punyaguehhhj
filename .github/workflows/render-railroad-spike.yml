@@ -7,7 +7,7 @@ on:
         description: "Cycles samples per pixel"
         default: "12"
   push:
-    paths: ["scripts/**", ".github/workflows/render.yml"]
+    paths: ["scripts/**"]
 
 concurrency:
   group: render-${{ github.ref }}
@@ -96,3 +96,4 @@ jobs:
           path: |
             railroad-spike.mp4
             qc_report.txt
+

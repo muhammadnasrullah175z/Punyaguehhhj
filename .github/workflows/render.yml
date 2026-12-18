@@ -42,10 +42,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Narasi v3, SFX, musik (ElevenLabs)
+      - name: Narasi v3, SFX, musik (pakai file jadi di audio/hasil bila ada)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: python3 audio/buat_audio.py --keluar audio/hasil
+        run: |
+          if [ -f audio/hasil/musik.mp3 ] && [ "$(ls audio/hasil/narasi | wc -l)" -ge 27 ]; then
+            echo "Audio sudah tersedia di repo (ElevenLabs via Lovable AI Gateway)."
+            ls audio/hasil/narasi audio/hasil/sfx | head -80
+          else
+            python3 audio/buat_audio.py --keluar audio/hasil
+          fi
       - name: Mixing + subtitle
         run: python3 audio/campur_audio.py --hasil audio/hasil --keluar audio/mix_final.wav --ass audio/subtitle.ass
       - uses: actions/upload-artifact@v4

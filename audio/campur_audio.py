@@ -35,19 +35,22 @@ def main():
     sfx = json.load(open(os.path.join(DIR, "sfx.json"), encoding="utf-8"))
     masuk, filt, lab_n, lab_s = [], [], [], []
     sub = []
+    akhir = 0.0
     for i, b in enumerate(n):
         f = os.path.join(a.hasil, "narasi", f"shot{b['shot']:02d}.mp3")
-        t0 = (b["frame"] - 1) / FPS
+        t_shot = (b["frame"] - 1) / FPS
         t1 = (n[i + 1]["frame"] - 1) / FPS if i + 1 < len(n) else DUR
+        t0 = max(t_shot, akhir + 0.06)          # jangan menimpa baris sebelumnya
         d = durasi(f)
-        cepat = min(1.3, max(1.0, d / max(t1 - t0 - 0.05, 0.3)))
+        cepat = min(1.3, max(1.0, d / max(t1 - t0 - 0.06, 0.3)))
+        dn = d / cepat
+        akhir = t0 + dn
         masuk.append(f)
         k = len(masuk) - 1
         filt.append(f"[{k}:a]atempo={cepat:.3f},adelay={int(t0 * 1000)}|{int(t0 * 1000)},apad[n{k}]")
         lab_n.append(f"[n{k}]")
         kata = [w for w in b["teks"].split() if not (w.startswith("[") or w.endswith("]"))]
         kel = [" ".join(kata[j:j + 2]) for j in range(0, len(kata), 2)]
-        dn = d / cepat
         for j, g in enumerate(kel):
             sub.append((t0 + dn * j / len(kel), t0 + dn * (j + 1) / len(kel), g.strip("…").upper()))
     for s in sfx:
