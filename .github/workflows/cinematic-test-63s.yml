@@ -1,0 +1,169 @@
+name: cinematic-test-63s
+
+# 63.5 s 9:16 cinematic "Why old barns are red" (2D characters in a 3D world), Blender Cycles headless.
+# Duration = average of the 8 reference videos (63.508 s) -> 1905 frames @ 30 fps.
+# 1905 frames split over 20 matrix jobs (jobs 1-5: 96 frames, jobs 6-20: 95 frames), then FFmpeg finalize + QC.
+# Separate project folder + separate workflow: the existing cinematic-test / render workflows are untouched.
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "Cycles samples per pixel"
+        default: "12"
+      percent:
+        description: "Resolution percentage (100 = 1080x1920). Lower only for test runs."
+        default: "100"
+      jobs:
+        description: "Comma list of job numbers to (re)render, empty = all 20"
+        default: ""
+      frame_range:
+        description: "Optional START-END range to split instead of the 20 fixed jobs, e.g. 1-40"
+        default: ""
+      frames_per_job:
+        description: "Frames per job when frame_range is set"
+        default: "10"
+      reuse_run_id:
+        description: "Run ID whose frame artifacts fill any frame not rendered in this run"
+        default: ""
+      finalize:
+        description: "Assemble the MP4 after rendering (true/false)"
+        default: "true"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cinematic-test-63s
+  cancel-in-progress: false
+
+env:
+  BPY_VERSION: "5.3.1"
+  PYTHON_VERSION: "3.13"
+  PROJECT: cinematic-test-63s
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          rng = "${{ github.event.inputs.frame_range }}".strip()
+          if rng:
+              a, b = [int(x) for x in rng.split("-")]
+              n = max(1, int("${{ github.event.inputs.frames_per_job }}" or 10))
+              inc = [{"job": f"r{s}", "start": s, "end": min(s + n - 1, b), "count": min(s + n - 1, b) - s + 1} for s in range(a, b + 1, n)]
+          else:
+              sel = [int(x) for x in "${{ github.event.inputs.jobs }}".split(",") if x.strip()]
+              inc = []
+              for j in range(1, 21):
+                  s = (j - 1) * 96 + 1 if j <= 5 else 480 + (j - 6) * 95 + 1
+                  e = s + (96 if j <= 5 else 95) - 1
+                  if not sel or j in sel:
+                      inc.append({"job": str(j), "start": s, "end": e, "count": e - s + 1})
+              assert sum(1 for _ in inc) <= 20
+          print("matrix=" + json.dumps({"include": inc}))
+          PY
+
+  render:
+    needs: plan
+    name: render job ${{ matrix.job }} (frames ${{ matrix.start }}-${{ matrix.end }})
+    runs-on: ubuntu-latest
+    # GitHub-hosted jobs are hard-capped at 6 h; stop rendering at 340 min so finished frames are still uploaded.
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ${{ env.PROJECT }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: System libraries for headless Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libxxf86vm1 libxfixes3 libegl1
+      - name: Install Blender ${{ env.BPY_VERSION }} (bpy module)
+        run: pip install --no-cache-dir bpy==${{ env.BPY_VERSION }}
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }} (Cycles CPU)
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          nproc; mkdir -p output/frames
+          set +e
+          PYTHONUNBUFFERED=1 RENDER_THREADS=$(nproc) timeout 340m python -u blender/main.py -- --start ${{ matrix.start }} --end ${{ matrix.end }} \
+            --samples ${{ github.event.inputs.samples || '12' }} --percent ${{ github.event.inputs.percent || '100' }} --out output/frames 2>&1 \
+            | grep --line-buffered -vE "^Fra:|Sample [0-9]|Updating|Synchroniz|Loading|Denois"
+          rc=${PIPESTATUS[0]}
+          set -e
+          n=$(ls output/frames/*.png 2>/dev/null | wc -l)
+          echo "rendered $n of ${{ matrix.count }} frames (exit $rc)"
+          echo "### job ${{ matrix.job }}: $n / ${{ matrix.count }} frames (exit $rc)" >> "$GITHUB_STEP_SUMMARY"
+          echo "RENDERED=$n" >> "$GITHUB_ENV"
+          test "$n" -eq ${{ matrix.count }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: frames63-job-${{ matrix.job }}
+          path: |
+            ${{ env.PROJECT }}/output/frames/*.png
+            ${{ env.PROJECT }}/output/frames/timing_*.json
+          retention-days: 30
+          if-no-files-found: warn
+
+  finalize:
+    needs: render
+    if: ${{ always() && github.event.inputs.finalize != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ${{ env.PROJECT }}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames63-job-*
+          path: ${{ env.PROJECT }}/output/frames
+          merge-multiple: true
+      - name: Fill missing frames from an earlier run
+        if: ${{ github.event.inputs.reuse_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames63-job-*
+          path: ${{ env.PROJECT }}/output/frames_prev
+          merge-multiple: true
+          run-id: ${{ github.event.inputs.reuse_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - if: ${{ github.event.inputs.reuse_run_id != '' }}
+        run: cp -n ${{ env.PROJECT }}/output/frames_prev/*.png ${{ env.PROJECT }}/output/frames/ || true
+      - name: Frame inventory
+        working-directory: ${{ env.PROJECT }}
+        run: python3 scripts/check_frames.py output/frames 1905 || true
+      - name: Synthesise SFX, mix audio, burn captions, encode MP4, QC
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          python3 audio/scripts/synth_sfx.py
+          bash scripts/finalize.sh output/frames output/why_old_barns_are_red_63s.mp4
+      - name: Render timing report
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=60" \
+            --jq '.jobs[] | select(.name|startswith("render")) | [.name, .started_at, .completed_at, .conclusion] | @tsv' \
+            | sort -V > ${{ env.PROJECT }}/output/render_jobs.tsv || true
+          cat ${{ env.PROJECT }}/output/render_jobs.tsv || true
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: final-video-63s
+          path: |
+            ${{ env.PROJECT }}/output/why_old_barns_are_red_63s.mp4
+            ${{ env.PROJECT }}/output/QC_REPORT.md
+            ${{ env.PROJECT }}/output/mix_final.wav
+            ${{ env.PROJECT }}/output/render_jobs.tsv
+          retention-days: 30
