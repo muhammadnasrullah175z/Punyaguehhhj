@@ -1,0 +1,164 @@
+name: barn-red-63s
+
+# 63.5 s 9:16 cinematic "Why Old Barns Are Red" (2D characters in a 3D world), Blender Cycles headless.
+# 1905 frames. 20 matrix workers pull 3-frame chunks from a shared queue (git tags, one claim per chunk),
+# so a worker that finishes early keeps helping until every chunk is done. Each worker stops claiming
+# at ~5h20m to stay under GitHub's 6 h job limit; a re-run with resume_from continues only the missing chunks.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "queue (shared work queue) or static (fixed 5x96 + 15x95 split)"
+        default: "queue"
+      samples:
+        description: "Cycles samples per pixel"
+        default: "32"
+      percent:
+        description: "Resolution percentage (100 = 1080x1920)"
+        default: "100"
+      budget_minutes:
+        description: "Minutes after which a worker stops claiming new chunks"
+        default: "320"
+      resume_from:
+        description: "Space-separated earlier run IDs: skip their finished chunks and reuse their frames"
+        default: ""
+      frames:
+        description: "Optional explicit frame list (test renders), overrides mode"
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: barn-red-63s
+  cancel-in-progress: false
+
+env:
+  BPY_VERSION: "5.3.1"
+  PYTHON_VERSION: "3.13"
+  PROJECT: barn-red-63s
+
+jobs:
+  render:
+    name: worker ${{ matrix.worker }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ${{ env.PROJECT }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: System libraries for headless Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libxxf86vm1 libxfixes3 libegl1
+      - name: Install Blender ${{ env.BPY_VERSION }} (bpy module)
+        run: pip install --no-cache-dir bpy==${{ env.BPY_VERSION }}
+      - name: Render
+        working-directory: ${{ env.PROJECT }}
+        env:
+          QUEUE_ID: ${{ github.run_id }}
+          WORKER: ${{ matrix.worker }}
+          SKIP_QUEUES: ${{ github.event.inputs.resume_from }}
+          CHUNK: "3"
+          TOTAL: "1905"
+        run: |
+          nproc
+          export DEADLINE=$(( $(date +%s) + ${{ github.event.inputs.budget_minutes || '320' }} * 60 ))
+          ARGS="--samples ${{ github.event.inputs.samples || '32' }} --percent ${{ github.event.inputs.percent || '100' }} --out output/frames"
+          FR="${{ github.event.inputs.frames }}"
+          if [ -n "$FR" ]; then
+            MINE=$(python3 -c "fr=[x for x in '$FR'.split(',') if x.strip()]; print(','.join(fr[$WORKER-1::20]))")
+            [ -z "$MINE" ] && { echo "no test frames for this worker"; exit 0; }
+            RUN="--frames $MINE"
+          elif [ "${{ github.event.inputs.mode }}" = "static" ]; then
+            S=$(python3 -c "w=$WORKER; print(sum(96 if i<5 else 95 for i in range(w-1))+1)"); C=$([ $WORKER -le 5 ] && echo 96 || echo 95)
+            RUN="--start $S --end $((S + C - 1))"
+          else
+            RUN="--queue-cmd 'bash scripts/queue_claim.sh' --done-cmd 'bash scripts/queue_done.sh'"
+          fi
+          echo "worker $WORKER: $RUN"
+          eval PYTHONUNBUFFERED=1 RENDER_THREADS=$(nproc) python -u blender/main.py -- $RUN $ARGS 2>&1 \
+            | grep --line-buffered -vE "^Fra:|Sample [0-9]|Updating|Synchroniz|Loading|Denois"
+          ls output/frames 2>/dev/null | wc -l
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: frames-w${{ matrix.worker }}
+          path: ${{ env.PROJECT }}/output/frames/*.png
+          retention-days: 30
+          if-no-files-found: warn
+
+  finalize:
+    needs: render
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ${{ env.PROJECT }}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip && pip install numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-w*
+          path: ${{ env.PROJECT }}/output/frames
+          merge-multiple: true
+      - name: Add frames from earlier runs
+        if: ${{ github.event.inputs.resume_from != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in ${{ github.event.inputs.resume_from }}; do
+            gh run download "$id" -R "${{ github.repository }}" -p 'frames-w*' -D "prev_$id" || true
+            find "prev_$id" -name 'frame_*.png' -exec cp -n {} ${{ env.PROJECT }}/output/frames/ \;
+          done
+      - name: Frame inventory
+        working-directory: ${{ env.PROJECT }}
+        run: python3 scripts/check_frames.py output/frames 1905 || echo "INCOMPLETE=1" >> "$GITHUB_ENV"
+      - name: Assemble MP4 + QC
+        if: ${{ env.INCOMPLETE != '1' && github.event.inputs.frames == '' }}
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          bash scripts/finalize.sh output/frames output/barn_red_63s.mp4
+          mkdir -p output/package && cp output/barn_red_63s.mp4 output/QC_REPORT.md output/package/
+          zip -qr output/package/barn-red-63s-project.zip . -x 'output/*'
+      - name: Render timing report
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=50" \
+            --jq '.jobs[] | select(.name|startswith("worker")) | [.name, .started_at, .completed_at, .conclusion] | @tsv' \
+            | sort -V > ${{ env.PROJECT }}/output/render_jobs.tsv || true
+          cat ${{ env.PROJECT }}/output/render_jobs.tsv || true
+      - name: Remove queue tags of finished chunks' claims (keep done markers for resume)
+        if: ${{ always() && github.event.inputs.frames == '' }}
+        run: |
+          git ls-remote --tags origin "refs/tags/q/${{ github.run_id }}/c/*" | awk '{print $2}' > claims.txt || true
+          if [ -s claims.txt ]; then xargs -n 200 git push -q origin --delete < claims.txt || true; fi
+          if [ "$INCOMPLETE" != "1" ]; then
+            git ls-remote --tags origin "refs/tags/q/*" | awk '{print $2}' > all.txt || true
+            if [ -s all.txt ]; then xargs -n 200 git push -q origin --delete < all.txt || true; fi
+          fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: barn-red-63s-final
+          path: |
+            ${{ env.PROJECT }}/output/package/
+            ${{ env.PROJECT }}/output/QC_REPORT.md
+            ${{ env.PROJECT }}/output/mix_final.wav
+            ${{ env.PROJECT }}/output/render_jobs.tsv
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Test-frame contact sheet
+        if: ${{ github.event.inputs.frames != '' }}
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          ls output/frames | head -50
