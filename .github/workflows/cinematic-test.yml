@@ -67,8 +67,8 @@ jobs:
         working-directory: ${{ env.PROJECT }}
         run: |
           nproc
-          RENDER_THREADS=$(nproc) python blender/main.py -- --start ${{ matrix.start }} --end ${{ matrix.end }} \
-            --samples ${{ github.event.inputs.samples || '20' }} --out output/frames 2>&1 | grep -vE "^Fra:|Sample [0-9]|Updating|Synchroniz|Loading|Denois"
+          PYTHONUNBUFFERED=1 RENDER_THREADS=$(nproc) python -u blender/main.py -- --start ${{ matrix.start }} --end ${{ matrix.end }} \
+            --samples ${{ github.event.inputs.samples || '20' }} --out output/frames 2>&1 | grep --line-buffered -vE "^Fra:|Sample [0-9]|Updating|Synchroniz|Loading|Denois"
           ls output/frames | wc -l
           test "$(ls output/frames/*.png | wc -l)" -eq 15
       - uses: actions/upload-artifact@v4
