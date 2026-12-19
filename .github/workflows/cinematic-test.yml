@@ -11,6 +11,12 @@ on:
       jobs:
         description: "Comma list of job numbers to (re)render, empty = all 20"
         default: ""
+      frame_range:
+        description: "Optional START-END range to split instead of fixed 15-frame jobs, e.g. 181-195"
+        default: ""
+      frames_per_job:
+        description: "Frames per job when frame_range is set"
+        default: "1"
       reuse_run_id:
         description: "Run ID whose frame artifacts fill any job not rendered in this run"
         default: ""
@@ -38,8 +44,14 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
-          sel = [int(x) for x in "${{ github.event.inputs.jobs }}".split(",") if x.strip()]
-          inc = [{"job": j, "start": (j - 1) * 15 + 1, "end": j * 15} for j in range(1, 21) if not sel or j in sel]
+          rng = "${{ github.event.inputs.frame_range }}".strip()
+          if rng:
+              a, b = [int(x) for x in rng.split("-")]
+              n = max(1, int("${{ github.event.inputs.frames_per_job }}" or 1))
+              inc = [{"job": f"{s}", "start": s, "end": min(s + n - 1, b), "count": min(s + n - 1, b) - s + 1} for s in range(a, b + 1, n)]
+          else:
+              sel = [int(x) for x in "${{ github.event.inputs.jobs }}".split(",") if x.strip()]
+              inc = [{"job": j, "start": (j - 1) * 15 + 1, "end": j * 15, "count": 15} for j in range(1, 21) if not sel or j in sel]
           print("matrix=" + json.dumps({"include": inc}))
           PY
 
@@ -70,7 +82,7 @@ jobs:
           PYTHONUNBUFFERED=1 RENDER_THREADS=$(nproc) python -u blender/main.py -- --start ${{ matrix.start }} --end ${{ matrix.end }} \
             --samples ${{ github.event.inputs.samples || '20' }} --out output/frames 2>&1 | grep --line-buffered -vE "^Fra:|Sample [0-9]|Updating|Synchroniz|Loading|Denois"
           ls output/frames | wc -l
-          test "$(ls output/frames/*.png | wc -l)" -eq 15
+          test "$(ls output/frames/*.png | wc -l)" -eq ${{ matrix.count }}
       - uses: actions/upload-artifact@v4
         with:
           name: frames-job-${{ matrix.job }}
@@ -125,3 +137,4 @@ jobs:
             ${{ env.PROJECT }}/output/mix_final.wav
             ${{ env.PROJECT }}/output/render_jobs.tsv
           retention-days: 30
+
