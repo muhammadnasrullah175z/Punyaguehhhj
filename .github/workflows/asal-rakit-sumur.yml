@@ -10,10 +10,12 @@ on:
       reuse_run_id: { description: 'Optional: earlier run id whose frames-* artifacts fill frames outside start..end', default: '' }
       assemble: { description: 'Run assemble (needs every frame 1..1905)', type: boolean, default: true }
       shards:  { description: 'Optional: JSON list of shards to render, e.g. [4,10]. Empty = all 40', default: '' }
+      engine:  { description: 'cycles (final quality) or eevee (fast rasterizer, same scene)', type: choice, options: [cycles, eevee], default: cycles }
+      nshards: { description: 'Number of shards the frame range is split into (must match the shards list)', default: '40' }
 permissions:
   contents: read
   actions: read
-concurrency: { group: "asal-rakit-sumur-${{ inputs.shards || 'all' }}", cancel-in-progress: false }
+concurrency: { group: "asal-rakit-sumur-${{ inputs.engine || 'cycles' }}-${{ inputs.shards || 'all' }}", cancel-in-progress: false }
 env:
   PROJ: asal-rakit-sumur
   BLENDER_VERSION: '4.2.3'
@@ -42,22 +44,23 @@ jobs:
           mkdir -p ~/blender
           F=blender-${BLENDER_VERSION}-linux-x64.tar.xz; ok=0; for u in https://download.blender.org/release/Blender4.2 https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2 https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2 https://mirror.clarkson.edu/blender/release/Blender4.2; do for t in 1 2 3; do curl -fsSL --retry 3 --retry-delay 10 -o /tmp/$F "$u/$F" && ok=1 && break 2; sleep $((RANDOM % 30 + 15)); done; done; test $ok = 1 && tar -xJf /tmp/$F -C ~/blender --strip-components=1
       - name: System libs
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libgl1-mesa-dri libglx-mesa0 libegl-mesa0 xvfb >/dev/null
       - name: Frame range for this shard
         id: r
         run: |
-          R=$(python3 $PROJ/scripts/shard_range.py ${{ inputs.start || 1 }} ${{ inputs.end || 1905 }} 40 ${{ matrix.shard }})
+          R=$(python3 $PROJ/scripts/shard_range.py ${{ inputs.start || 1 }} ${{ inputs.end || 1905 }} ${{ inputs.nshards || 40 }} ${{ matrix.shard }})
           echo "range=$R" >> $GITHUB_OUTPUT; echo "shard ${{ matrix.shard }}: $R"; nproc; free -g
-      - name: Render (Cycles CPU + OIDN)
+      - name: Render (Cycles CPU + OIDN, or EEVEE on software OpenGL)
         if: steps.r.outputs.range != 'none'
         run: |
           set -- ${{ steps.r.outputs.range }}
           cd $PROJ
           T0=$(date +%s)
-          ~/blender/blender -b -y --python blender/main.py -- --start $1 --end $2 \
-            --samples ${{ inputs.samples || 24 }} --adaptive 0.1 --transp 8 --pct ${{ inputs.pct || 100 }} --out render/frames --cycles-device CPU 2>&1 | grep -E "rendered|Error|Traceback" || true
+          XV=''; [ '${{ inputs.engine }}' = eevee ] && XV='xvfb-run -a -s "-screen 0 1920x1920x24"'
+          eval $XV ~/blender/blender -b -y --python blender/main.py -- --engine ${{ inputs.engine || 'cycles' }} --start $1 --end $2 \
+            --samples ${{ inputs.samples || 24 }} --adaptive 0.1 --transp 8 --pct ${{ inputs.pct || 100 }} --out render/frames --cycles-device CPU 2>&1 | grep -E "rendered|Error|Traceback|EEVEE|OpenGL|GPU" || true
           T1=$(date +%s); N=$(ls render/frames/*.png | wc -l)
-          echo "shard=${{ matrix.shard }} frames=$1-$2 rendered=$N seconds=$((T1-T0)) runner=$(nproc)cpu" | tee render/frames/shard_${{ matrix.shard }}.txt
+          echo "shard=${{ matrix.shard }} frames=$1-$2 rendered=$N seconds=$((T1-T0)) runner=$(nproc)cpu engine=${{ inputs.engine || 'cycles' }}" | tee render/frames/shard_${{ matrix.shard }}.txt
           test "$N" -eq $(( $2 - $1 + 1 ))
       - uses: actions/upload-artifact@v4
         if: steps.r.outputs.range != 'none'
