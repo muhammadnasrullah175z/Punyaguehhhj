@@ -1,0 +1,321 @@
+{
+ "rows": [
+  {
+   "sentence": "Kalau kamu taruh panci kuah di atas meja, kamu sudah punya warung bakso, tapi pembelinya ada di kampung sebelah dan mereka malas jalan.",
+   "frames": [
+    13,
+    235
+   ],
+   "round": 1,
+   "version": "v0 meja + panci kuah",
+   "gag": "Kamu mengangkat panci ke meja, uap mengepul; di kampung sebelah Ibu kipas-kipas dan Anak terkantuk di bangku",
+   "gag_frame": 36,
+   "problem_word": "malas",
+   "problem_word_frame": 205,
+   "problem_visible_frame": 133,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Jadi kamu pasang empat roda biar warungnya yang mendatangi pembeli.",
+   "frames": [
+    241,
+    343
+   ],
+   "round": 1,
+   "version": "v1 + empat roda kecil",
+   "gag": "Meja dimiringkan, roda dipalu, lalu meja melaju sampai berdebu",
+   "gag_frame": 285,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Ternyata empat roda susah belok di gang sempit, jadi kamu pakai dua roda saja tepat di bawah panci yang paling berat.",
+   "frames": [
+    358,
+    559
+   ],
+   "round": 2,
+   "version": "v1 → v2",
+   "gag": "Gerobak macet terjepit di mulut gang dan bergetar; Tetangga terbahak; roda ditukar dua roda besar di bawah panci",
+   "gag_frame": 400,
+   "problem_word": "susah",
+   "problem_word_frame": 400,
+   "problem_visible_frame": 352,
+   "neighbor": "ejek #1 (terbahak di balik pagar)"
+  },
+  {
+   "sentence": "Sekarang gerobakmu jadi tuas, roda menanggung sebagian besar beban, tanganmu cukup menahan sisanya.",
+   "frames": [
+    562,
+    730
+   ],
+   "round": 2,
+   "version": "v2 dua roda besar",
+   "gag": "Panah beban: roda menanggung, satu tangan Kamu cukup mengangkat; gerobak berputar lincah",
+   "gag_frame": 625,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Cuma setiap kamu lepas tangan, gerobaknya nyungsep.",
+   "frames": [
+    736,
+    838
+   ],
+   "round": 3,
+   "version": "v2",
+   "gag": "Kamu lepas tangan, gerobak nyungsep, kuah muncrat",
+   "gag_frame": 785,
+   "problem_word": "nyungsep",
+   "problem_word_frame": 814,
+   "problem_visible_frame": 774,
+   "neighbor": "ejek #2"
+  },
+  {
+   "sentence": "Makanya kamu pasang kaki penyangga di depan dan gagang panjang di belakang.",
+   "frames": [
+    841,
+    958
+   ],
+   "round": 3,
+   "version": "v3 + kaki penyangga + gagang",
+   "gag": "Kaki penyangga dipasang, gagang panjang muncul; gerobak berdiri tegak sendiri",
+   "gag_frame": 872,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Ternyata kuah yang dibawa keliling cepat dingin, jadi kamu pasang kompor di bawah panci, tapi angin terus mematikan apinya.",
+   "frames": [
+    964,
+    1183
+   ],
+   "round": 4,
+   "version": "v3 → v4 → (masalah angin)",
+   "gag": "Keliling jauh, uap kuah menipis dan pembeli menggigil; kompor dipasang; angin dan daun mematikan api",
+   "gag_frame": 1025,
+   "problem_word": "dingin",
+   "problem_word_frame": 1030,
+   "problem_visible_frame": 987,
+   "neighbor": "ejek #3"
+  },
+  {
+   "sentence": "Makanya kompornya kamu kurung dinding biar panasnya tidak terbawa angin.",
+   "frames": [
+    1189,
+    1303
+   ],
+   "round": 5,
+   "version": "v5 + dinding seng kompor",
+   "gag": "Dinding seng mengurung kompor; daun mental, api tegak lagi",
+   "gag_frame": 1225,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Cuma mangkok dan botol sambal berjatuhan setiap kena polisi tidur.",
+   "frames": [
+    1312,
+    1432
+   ],
+   "round": 6,
+   "version": "v5",
+   "gag": "Gerobak menabrak polisi tidur, mangkok dan botol sambal terbang dan pecah",
+   "gag_frame": 1399,
+   "problem_word": "berjatuhan",
+   "problem_word_frame": 1366,
+   "problem_visible_frame": 1299,
+   "neighbor": "ejek #4"
+  },
+  {
+   "sentence": "Jadi kamu pasang rak dan laci.",
+   "frames": [
+    1435,
+    1486
+   ],
+   "round": 6,
+   "version": "v6 + rak + laci",
+   "gag": "Rak dan laci dipasang, mangkok tersusun rapi",
+   "gag_frame": 1459,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Ternyata lalat juga suka bakso, makanya mi dan baksonya kamu simpan di lemari kaca karena makanan jajanan memang harus terlindung dari lalat dan debu.",
+   "frames": [
+    1495,
+    1753
+   ],
+   "round": 7,
+   "version": "v6 → v7 + lemari kaca",
+   "gag": "Lalat mengerubungi bakso, Kamu menepuk-nepuk; lemari kaca ditutup, lalat terpental",
+   "gag_frame": 1615,
+   "problem_word": "lalat",
+   "problem_word_frame": 1519,
+   "problem_visible_frame": 1489,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Tapi orang di dalam rumah tidak tahu kamu lewat, jadi kamu ketuk mangkok pakai sendok.",
+   "frames": [
+    1762,
+    1900
+   ],
+   "round": 8,
+   "version": "v7",
+   "gag": "Pintu rumah tertutup, orang di dalam tidak menoleh; Tetangga tertawa; Kamu mengambil sendok",
+   "gag_frame": 1795,
+   "problem_word": "tahu",
+   "problem_word_frame": 1801,
+   "problem_visible_frame": 1742,
+   "neighbor": "ejek #5"
+  },
+  {
+   "sentence": "Ting ting ting.",
+   "frames": [
+    1903,
+    1927
+   ],
+   "round": 8,
+   "version": "v8 bunyi mangkok",
+   "gag": "Ting ting ting: pintu terbuka, Ibu dan Anak berlari keluar",
+   "gag_frame": 1903,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Cuma siang terlalu panas dan sore sering hujan.",
+   "frames": [
+    1936,
+    2029
+   ],
+   "round": 9,
+   "version": "v8",
+   "gag": "Matahari terik semua berkeringat, lalu hujan deras mengguyur kuah",
+   "gag_frame": 1996,
+   "problem_word": "panas",
+   "problem_word_frame": 1972,
+   "problem_visible_frame": 1954,
+   "neighbor": "ejek #6 (lalu kehujanan)"
+  },
+  {
+   "sentence": "Makanya kamu pasang atap di atas semuanya.",
+   "frames": [
+    2035,
+    2104
+   ],
+   "round": 9,
+   "version": "v9 + atap",
+   "gag": "Atap terpasang, hujan memantul dari atap",
+   "gag_frame": 2068,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Roda, kompor, lemari kaca, atap, dan bunyi mangkok.",
+   "frames": [
+    2113,
+    2242
+   ],
+   "round": 9,
+   "version": "v9 (lengkap)",
+   "gag": "Tiap bagian berkilau tepat saat namanya disebut",
+   "gag_frame": 2113,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Orang menyebutnya gerobak bakso.",
+   "frames": [
+    2245,
+    2293
+   ],
+   "round": 9,
+   "version": "v9 (nama resmi)",
+   "gag": "Papan nama \"GEROBAK BAKSO\" muncul di atap",
+   "gag_frame": 2254,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Tetanggamu yang dari tadi tertawa ternyata diam-diam beli juga.",
+   "frames": [
+    2332,
+    2434
+   ],
+   "round": 10,
+   "version": "v9",
+   "gag": "Tetangga mengendap-endap lewat pagar dan diam-diam makan semangkok",
+   "gag_frame": 2416,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": "payoff dimulai"
+  },
+  {
+   "sentence": "(tanpa narasi: jeda 2.2 s)",
+   "frames": [
+    2435,
+    2499
+   ],
+   "round": 10,
+   "version": "v9",
+   "gag": "Jeda: Tetangga menyendok, sendoknya berbunyi \"ting\" di mangkok",
+   "gag_frame": 2464,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Sayangnya kucing kampung juga dengar bunyi mangkoknya.",
+   "frames": [
+    2500,
+    2590
+   ],
+   "round": 10,
+   "version": "v9",
+   "gag": "PAYOFF: kucing kampung mendengar bunyi mangkok, melompat dari pagar dan mengejar Tetangga mengelilingi gerobak",
+   "gag_frame": 2536,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": "payoff karma (dikejar kucing karena bunyi mangkok)"
+  },
+  {
+   "sentence": "Selamat, kamu sudah menciptakan gerobak bakso dan begitulah.",
+   "frames": [
+    2599,
+    2713
+   ],
+   "round": 10,
+   "version": "v9",
+   "gag": "Penutup: Kamu dan pembeli melambai, Tetangga masih dikejar di latar",
+   "gag_frame": 2599,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  }
+ ],
+ "payoff_after_name_reveal": true,
+ "payoff_type": "dikejar kucing kampung karena bunyi mangkok"
+}

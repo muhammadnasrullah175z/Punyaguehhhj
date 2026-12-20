@@ -50,6 +50,7 @@ env.banana('Banana1', (-3.6, 3.0, 0), 5); env.banana('Banana2', (13.6, 3.0, 0), 
 story.fx_objects(cam)
 S = story.build_story(cam)
 camera.animate(cam, tgt)
+bpy.app.driver_namespace['asal_rakit_story'] = dict(parts=S['parts'], install=S['install'], removed_at=S['removed_at'])   # read by tests/analyze_scene.py
 for c in ('Helpers',):
     if c in bpy.data.collections: bpy.data.collections[c].hide_render = True
 print('scene built in %.1fs' % (time.time()-t0))

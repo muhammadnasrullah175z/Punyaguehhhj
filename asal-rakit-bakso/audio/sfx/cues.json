@@ -1,0 +1,520 @@
+{
+ "sounds": {
+  "pot": [
+   "a heavy aluminium cooking pot full of soup set down on a wooden table, slosh and clunk",
+   1.0
+  ],
+  "cheer": [
+   "short happy cartoon \"ta-da\" sting, small",
+   0.8
+  ],
+  "hammer": [
+   "hammer nailing wood, three quick hits",
+   1.4
+  ],
+  "castor": [
+   "small metal castor wheels rolling fast on a dirt road, rattling",
+   2.4
+  ],
+  "whoosh": [
+   "quick cartoon whoosh, short swish",
+   0.6
+  ],
+  "scrape": [
+   "wooden cart scraping and bumping against a concrete wall, stuck, grinding",
+   2.0
+  ],
+  "laugh": [
+   "a man laughing loudly and mockingly, short hearty laugh",
+   1.8
+  ],
+  "clunk": [
+   "heavy wooden cart dropping onto two big wheels, clunk",
+   0.7
+  ],
+  "boing": [
+   "cartoon boing, heavy pot bouncing",
+   0.6
+  ],
+  "roll": [
+   "big bicycle-type wheels of a wooden food cart rolling on a dirt alley, soft creak",
+   2.6
+  ],
+  "crash": [
+   "a wooden food cart tipping forward and slamming nose-first into the ground, soup splash",
+   1.4
+  ],
+  "steps": [
+   "footsteps walking on dirt, a few steps",
+   1.6
+  ],
+  "slurp": [
+   "a woman sipping soup from a bowl, slurp",
+   0.8
+  ],
+  "brr": [
+   "cartoon shiver, teeth chattering, brrr",
+   0.9
+  ],
+  "ignite": [
+   "gas stove igniting with a click and a whoomp of flame",
+   1.0
+  ],
+  "wind": [
+   "strong gust of wind blowing through a village street, leaves rustling",
+   2.8
+  ],
+  "fizzle": [
+   "small gas flame blown out, puff",
+   0.6
+  ],
+  "tin": [
+   "thin tin sheet metal being bent and nailed, wobbly metallic",
+   1.6
+  ],
+  "bump": [
+   "cart wheels hitting a road speed bump, hard jolt",
+   0.6
+  ],
+  "clatter": [
+   "ceramic bowls and plastic sauce bottles falling on a road, clatter",
+   1.6
+  ],
+  "drawer": [
+   "a wooden drawer sliding open and closed",
+   0.9
+  ],
+  "buzz": [
+   "several house flies buzzing around food",
+   3.5
+  ],
+  "swat": [
+   "swatting at flies with a hand, swish swish",
+   0.9
+  ],
+  "glass": [
+   "a glass display cabinet being set down, glassy clink",
+   0.8
+  ],
+  "tap": [
+   "a fly bumping into a glass window, tiny tap",
+   0.3
+  ],
+  "motor": [
+   "a small motorbike passing by on a dirt road",
+   2.2
+  ],
+  "ting": [
+   "a metal spoon striking a ceramic bowl once, clear ting",
+   0.5
+  ],
+  "rain": [
+   "sudden heavy tropical rain on a village street with a roll of thunder",
+   6.0
+  ],
+  "cicada": [
+   "hot midday tropical cicadas buzzing",
+   2.4
+  ],
+  "sparkle": [
+   "magical sparkle chime, short",
+   1.0
+  ],
+  "reveal": [
+   "warm magical whoosh reveal with chimes",
+   2.0
+  ],
+  "tiptoe": [
+   "cartoon sneaky tiptoe footsteps",
+   1.6
+  ],
+  "meow": [
+   "a cat meowing sharply, alert",
+   0.8
+  ],
+  "hiss": [
+   "an angry cat hissing and yowling while chasing",
+   1.4
+  ],
+  "scamper": [
+   "running footsteps and a cat scampering in a chase, cartoon",
+   3.0
+  ],
+  "ambience": [
+   "calm Indonesian kampung street ambience, distant chickens, birds and a far motorbike, light breeze, no music",
+   22.0
+  ]
+ },
+ "cues": [
+  [
+   35,
+   "pot",
+   -6
+  ],
+  [
+   81,
+   "cheer",
+   -12
+  ],
+  [
+   261,
+   "hammer",
+   -8
+  ],
+  [
+   280,
+   "clunk",
+   -9
+  ],
+  [
+   294,
+   "castor",
+   -9
+  ],
+  [
+   312,
+   "whoosh",
+   -10
+  ],
+  [
+   390,
+   "scrape",
+   -7
+  ],
+  [
+   417,
+   "scrape",
+   -9
+  ],
+  [
+   416,
+   "laugh",
+   -8
+  ],
+  [
+   459,
+   "hammer",
+   -8
+  ],
+  [
+   471,
+   "clunk",
+   -6
+  ],
+  [
+   537,
+   "boing",
+   -9
+  ],
+  [
+   591,
+   "roll",
+   -10
+  ],
+  [
+   652,
+   "roll",
+   -10
+  ],
+  [
+   712,
+   "roll",
+   -11
+  ],
+  [
+   784,
+   "crash",
+   -4
+  ],
+  [
+   798,
+   "laugh",
+   -6
+  ],
+  [
+   861,
+   "clunk",
+   -10
+  ],
+  [
+   867,
+   "hammer",
+   -8
+  ],
+  [
+   912,
+   "hammer",
+   -8
+  ],
+  [
+   959,
+   "roll",
+   -10
+  ],
+  [
+   963,
+   "whoosh",
+   -10
+  ],
+  [
+   1000,
+   "slurp",
+   -7
+  ],
+  [
+   1011,
+   "brr",
+   -6
+  ],
+  [
+   1024,
+   "laugh",
+   -6
+  ],
+  [
+   1077,
+   "clunk",
+   -10
+  ],
+  [
+   1096,
+   "ignite",
+   -6
+  ],
+  [
+   1116,
+   "wind",
+   -6
+  ],
+  [
+   1146,
+   "fizzle",
+   -6
+  ],
+  [
+   1215,
+   "tin",
+   -8
+  ],
+  [
+   1233,
+   "wind",
+   -10
+  ],
+  [
+   1251,
+   "ignite",
+   -10
+  ],
+  [
+   1298,
+   "roll",
+   -10
+  ],
+  [
+   1321,
+   "bump",
+   -4
+  ],
+  [
+   1325,
+   "clatter",
+   -5
+  ],
+  [
+   1356,
+   "laugh",
+   -5
+  ],
+  [
+   1443,
+   "hammer",
+   -9
+  ],
+  [
+   1467,
+   "drawer",
+   -7
+  ],
+  [
+   1496,
+   "bump",
+   -10
+  ],
+  [
+   1488,
+   "buzz",
+   -9
+  ],
+  [
+   1527,
+   "swat",
+   -8
+  ],
+  [
+   1535,
+   "swat",
+   -8
+  ],
+  [
+   1614,
+   "glass",
+   -6
+  ],
+  [
+   1669,
+   "tap",
+   -10
+  ],
+  [
+   1678,
+   "tap",
+   -10
+  ],
+  [
+   1715,
+   "motor",
+   -12
+  ],
+  [
+   1751,
+   "roll",
+   -11
+  ],
+  [
+   1809,
+   "laugh",
+   -5
+  ],
+  [
+   1851,
+   "ting",
+   -4
+  ],
+  [
+   1902,
+   "ting",
+   -2
+  ],
+  [
+   1905,
+   "ting",
+   -2
+  ],
+  [
+   1911,
+   "ting",
+   -2
+  ],
+  [
+   1919,
+   "steps",
+   -9
+  ],
+  [
+   1953,
+   "cicada",
+   -10
+  ],
+  [
+   2013,
+   "rain",
+   -6
+  ],
+  [
+   2017,
+   "laugh",
+   -6
+  ],
+  [
+   2049,
+   "hammer",
+   -8
+  ],
+  [
+   2112,
+   "sparkle",
+   -9
+  ],
+  [
+   2133,
+   "sparkle",
+   -10
+  ],
+  [
+   2154,
+   "sparkle",
+   -10
+  ],
+  [
+   2187,
+   "sparkle",
+   -10
+  ],
+  [
+   2217,
+   "ting",
+   -5
+  ],
+  [
+   2268,
+   "reveal",
+   -8
+  ],
+  [
+   2335,
+   "tiptoe",
+   -8
+  ],
+  [
+   2409,
+   "ting",
+   -10
+  ],
+  [
+   2495,
+   "ting",
+   -4
+  ],
+  [
+   2526,
+   "meow",
+   -5
+  ],
+  [
+   2532,
+   "whoosh",
+   -9
+  ],
+  [
+   2547,
+   "hiss",
+   -6
+  ],
+  [
+   2547,
+   "scamper",
+   -8
+  ],
+  [
+   2568,
+   "scamper",
+   -9
+  ],
+  [
+   2628,
+   "hiss",
+   -10
+  ],
+  [
+   2647,
+   "scamper",
+   -10
+  ],
+  [
+   2688,
+   "laugh",
+   -10
+  ]
+ ]
+}

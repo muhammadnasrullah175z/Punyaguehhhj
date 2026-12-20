@@ -1,0 +1,162 @@
+# Asal Rakit — Gerobak Bakso. Lives only in asal-rakit-bakso/ ; does not touch other workflows.
+name: asal-rakit-bakso
+on:
+  workflow_dispatch:
+    inputs:
+      start:   { description: 'First file frame (1-based)', default: '1' }
+      end:     { description: 'Last file frame (inclusive)', default: '2757' }
+      samples: { description: 'Cycles samples (32-64 for final)', default: '32' }
+      pct:     { description: 'Resolution % (50 = test, 100 = final)', default: '100' }
+      reuse_run_id: { description: 'Optional: earlier run id whose frames-* artifacts fill frames outside start..end', default: '' }
+      assemble: { description: 'Run assemble (needs every frame 1..2757)', type: boolean, default: true }
+      shards:  { description: 'Optional: JSON list of shards to re-render, e.g. [4,10]. Empty = all shards', default: '' }
+      nshards: { description: 'Optional: fixed shard count (re-render of a run). Empty = computed from the benchmark', default: '' }
+permissions:
+  contents: read
+  actions: read
+concurrency: { group: "asal-rakit-bakso-${{ inputs.shards || 'all' }}-${{ inputs.start || 1 }}", cancel-in-progress: false }
+env:
+  PROJ: asal-rakit-bakso
+  BLENDER_VERSION: '4.2.3'
+  TOTAL_FRAMES: '2757'
+defaults:
+  run: { shell: bash }
+jobs:
+  plan:
+    # Benchmark the heaviest frames on a real runner, then compute the shard count so every render job stays under 5 h.
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      nshards: ${{ steps.p.outputs.nshards }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: asal-rakit-bakso }
+      - id: bl
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: 'blender-${{ env.BLENDER_VERSION }}-linux-x64' }
+      - if: steps.bl.outputs.cache-hit != 'true'
+        run: mkdir -p ~/blender && F=blender-${BLENDER_VERSION}-linux-x64.tar.xz; ok=0; for u in https://download.blender.org/release/Blender4.2 https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2 https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2 https://mirror.clarkson.edu/blender/release/Blender4.2; do for t in 1 2 3; do curl -fsSL --retry 3 --retry-delay 10 -o /tmp/$F "$u/$F" && ok=1 && break 2; sleep $((RANDOM % 30 + 15)); done; done; test $ok = 1 && tar -xJf /tmp/$F -C ~/blender --strip-components=1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+      - name: Benchmark worst frames (same settings as the final render)
+        if: ${{ inputs.nshards == '' }}
+        run: |
+          cd $PROJ
+          ~/blender/blender -b -y --python blender/main.py -- --frames "$(cat render_bench_frames.txt)" --samples ${{ inputs.samples || 32 }} --adaptive 0.1 \
+            --pct ${{ inputs.pct || 100 }} --out /tmp/bench 2>&1 | tee /tmp/bench.log | grep -E "built|rendered|Error|Traceback"
+      - name: Shard plan
+        id: p
+        run: |
+          cd $PROJ
+          if [ -n "${{ inputs.nshards }}" ]; then N=${{ inputs.nshards }}; else N=$(python3 scripts/plan_shards.py /tmp/bench.log ${{ inputs.start || 1 }} ${{ inputs.end || 2757 }}); fi
+          python3 scripts/shard_range.py --check ${{ inputs.start || 1 }} ${{ inputs.end || 2757 }} $N
+          M='${{ inputs.shards }}'; [ -z "$M" ] && M=$(python3 -c "print(list(range($N)))")
+          echo "nshards=$N" >> $GITHUB_OUTPUT; echo "matrix=$M" >> $GITHUB_OUTPUT
+          cat render_plan.txt 2>/dev/null >> $GITHUB_STEP_SUMMARY || true; echo "shards=$N matrix=$M" | tee -a $GITHUB_STEP_SUMMARY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.matrix) }}   # computed from the benchmark, min 20; at most 20 run at once
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: asal-rakit-bakso }
+      - name: Blender cache
+        id: bl
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: 'blender-${{ env.BLENDER_VERSION }}-linux-x64' }
+      - name: Download Blender LTS
+        if: steps.bl.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          F=blender-${BLENDER_VERSION}-linux-x64.tar.xz; ok=0; for u in https://download.blender.org/release/Blender4.2 https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2 https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2 https://mirror.clarkson.edu/blender/release/Blender4.2; do for t in 1 2 3; do curl -fsSL --retry 3 --retry-delay 10 -o /tmp/$F "$u/$F" && ok=1 && break 2; sleep $((RANDOM % 30 + 15)); done; done; test $ok = 1 && tar -xJf /tmp/$F -C ~/blender --strip-components=1
+      - name: System libs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libgl1-mesa-dri libglx-mesa0 libegl-mesa0 >/dev/null
+      - name: Frame range for this shard
+        id: r
+        run: |
+          R=$(python3 $PROJ/scripts/shard_range.py ${{ inputs.start || 1 }} ${{ inputs.end || 2757 }} ${{ needs.plan.outputs.nshards }} ${{ matrix.shard }})
+          echo "range=$R" >> $GITHUB_OUTPUT; echo "shard ${{ matrix.shard }}: $R"; nproc; free -g
+      - name: Render (Cycles CPU + OIDN)
+        if: steps.r.outputs.range != 'none'
+        run: |
+          set -- ${{ steps.r.outputs.range }}
+          cd $PROJ
+          T0=$(date +%s)
+          ~/blender/blender -b -y --python blender/main.py -- --start $1 --end $2 \
+            --samples ${{ inputs.samples || 32 }} --adaptive 0.1 --pct ${{ inputs.pct || 100 }} --out render/frames 2>&1 | grep -E "rendered|Error|Traceback" || true
+          T1=$(date +%s); N=$(ls render/frames/*.png | wc -l)
+          echo "shard=${{ matrix.shard }} frames=$1-$2 rendered=$N seconds=$((T1-T0)) runner=$(nproc)cpu engine=cycles-cpu" | tee render/frames/shard_${{ matrix.shard }}.txt
+          test "$N" -eq $(( $2 - $1 + 1 ))
+      - uses: actions/upload-artifact@v4
+        if: steps.r.outputs.range != 'none'
+        with: { name: 'frames-${{ matrix.shard }}', path: '${{ env.PROJ }}/render/frames/', retention-days: 7, compression-level: 0 }
+
+  analyze:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: asal-rakit-bakso }
+      - id: bl
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: 'blender-${{ env.BLENDER_VERSION }}-linux-x64' }
+      - if: steps.bl.outputs.cache-hit != 'true'
+        run: mkdir -p ~/blender && F=blender-${BLENDER_VERSION}-linux-x64.tar.xz; ok=0; for u in https://download.blender.org/release/Blender4.2 https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2 https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2 https://mirror.clarkson.edu/blender/release/Blender4.2; do for t in 1 2 3; do curl -fsSL --retry 3 --retry-delay 10 -o /tmp/$F "$u/$F" && ok=1 && break 2; sleep $((RANDOM % 30 + 15)); done; done; test $ok = 1 && tar -xJf /tmp/$F -C ~/blender --strip-components=1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+      - name: Scene data for R1 R5 R6 R7 R10
+        run: |
+          cd $PROJ
+          ~/blender/blender -b -y --python blender/main.py --python tests/analyze_scene.py -- --nograss 2>&1 | grep -E "analysis|Error|Traceback"
+          python3 tests/check_scene.py
+          python3 tests/check_tables.py
+      - uses: actions/upload-artifact@v4
+        with: { name: analysis, path: '${{ env.PROJ }}/render/*.json' }
+
+  sfx:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: asal-rakit-bakso }
+      - run: pip install -q numpy scipy
+      - name: Sound effects (ElevenLabs sound-generation, procedural fallback)
+        env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
+        run: cd $PROJ && python3 audio/sfx/make_sfx.py
+      - uses: actions/upload-artifact@v4
+        with: { name: sfx, path: '${{ env.PROJ }}/audio/sfx/gen/' }
+
+  assemble:
+    needs: [render, analyze, sfx]
+    if: ${{ inputs.assemble != false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: asal-rakit-bakso }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy scipy pillow pyloudnorm
+      - name: Wait for the earlier run to finish (optional)
+        if: ${{ inputs.reuse_run_id != '' }}
+        timeout-minutes: 300
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          while true; do
+            S=$(gh api repos/${{ github.repository }}/actions/runs/${{ inputs.reuse_run_id }} --jq .status)
+            echo "run ${{ inputs.reuse_run_id }}: $S"; [ "$S" = completed ] && break; sleep 120
+          done
+      - name: Frames from an earlier run (optional)
+        if: ${{ inputs.reuse_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with: { pattern: 'frames-*', merge-multiple: true, path: '${{ env.PROJ }}/render/frames', run-id: '${{ inputs.reuse_run_id }}', github-token: '${{ github.token }}' }
+      - name: Frames from this run (overwrite the re-rendered range)
+        uses: actions/download-artifact@v4
+        with: { pattern: 'frames-*', merge-multiple: true, path: '${{ env.PROJ }}/render/frames' }
+      - uses: actions/download-artifact@v4
+        with: { name: analysis, path: '${{ env.PROJ }}/render' }
+      - uses: actions/download-artifact@v4
+        with: { name: sfx, path: '${{ env.PROJ }}/audio/sfx/gen' }
+      - name: Finalize (R8 gate, R2 R4 R6, captions, audio mix, H.264)
+        run: cd $PROJ && bash scripts/finalize.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: video-final, path: '${{ env.PROJ }}/render/out/' }
