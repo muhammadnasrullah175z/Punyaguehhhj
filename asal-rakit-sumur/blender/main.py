@@ -15,6 +15,7 @@ ap.add_argument('--adaptive', type=float, default=0.1); ap.add_argument('--grass
 ap.add_argument('--transp', type=int, default=8); ap.add_argument('--nodenoise', action='store_true')
 ap.add_argument('--tile', type=int, default=0); ap.add_argument('--bounces', type=int, default=4)
 ap.add_argument('--cycles-device', default='CPU')
+ap.add_argument('--engine', default='cycles', choices=['cycles','eevee'])
 a = ap.parse_args(argv)
 t0 = time.time()
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -34,6 +35,13 @@ try: sc.view_settings.look = 'AgX - Punchy'
 except Exception: sc.view_settings.look = 'None'
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'; sc.render.image_settings.compression = 30
 sc.render.film_transparent = False
+if a.engine == 'eevee':
+    # EEVEE: rasterizer, same scene/camera/animation, much faster than Cycles path tracing
+    try: sc.render.engine = 'BLENDER_EEVEE_NEXT'   # Blender 4.2
+    except TypeError: sc.render.engine = 'BLENDER_EEVEE'   # Blender 5.x
+    ee = sc.eevee; ee.taa_render_samples = a.samples
+    for k, v in (('use_shadows', True), ('use_raytracing', False), ('shadow_ray_count', 1), ('shadow_step_count', 6), ('use_gtao', True), ('use_volumetric_shadows', False)):
+        if hasattr(ee, k): setattr(ee, k, v)
 sc.render.use_persistent_data = True
 
 cam, tgt = camera.build()
