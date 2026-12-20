@@ -5,7 +5,7 @@ on:
     inputs:
       start:   { description: 'First file frame (1-based)', default: '1' }
       end:     { description: 'Last file frame (inclusive)', default: '1905' }
-      samples: { description: 'Cycles samples (32-64)', default: '32' }
+      samples: { description: 'Cycles samples (24 = final; 16 = quick test)', default: '24' }
       pct:     { description: 'Resolution % (50 = test, 100 = final)', default: '100' }
       reuse_run_id: { description: 'Optional: earlier run id whose frames-* artifacts fill frames outside start..end', default: '' }
       assemble: { description: 'Run assemble (needs every frame 1..1905)', type: boolean, default: true }
@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]  # 40 x ~48 frames, 20 at a time, each job ~1.6-2.2 h
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: asal-rakit-sumur }
@@ -45,7 +45,7 @@ jobs:
       - name: Frame range for this shard
         id: r
         run: |
-          R=$(python3 $PROJ/scripts/shard_range.py ${{ inputs.start || 1 }} ${{ inputs.end || 1905 }} 20 ${{ matrix.shard }})
+          R=$(python3 $PROJ/scripts/shard_range.py ${{ inputs.start || 1 }} ${{ inputs.end || 1905 }} 40 ${{ matrix.shard }})
           echo "range=$R" >> $GITHUB_OUTPUT; echo "shard ${{ matrix.shard }}: $R"; nproc; free -g
       - name: Render (Cycles CPU + OIDN)
         if: steps.r.outputs.range != 'none'
@@ -54,7 +54,7 @@ jobs:
           cd $PROJ
           T0=$(date +%s)
           ~/blender/blender -b -y --python blender/main.py -- --start $1 --end $2 \
-            --samples ${{ inputs.samples || 32 }} --pct ${{ inputs.pct || 100 }} --out render/frames --cycles-device CPU 2>&1 | grep -E "rendered|Error|Traceback" || true
+            --samples ${{ inputs.samples || 24 }} --adaptive 0.1 --transp 8 --pct ${{ inputs.pct || 100 }} --out render/frames --cycles-device CPU 2>&1 | grep -E "rendered|Error|Traceback" || true
           T1=$(date +%s); N=$(ls render/frames/*.png | wc -l)
           echo "shard=${{ matrix.shard }} frames=$1-$2 rendered=$N seconds=$((T1-T0)) runner=$(nproc)cpu" | tee render/frames/shard_${{ matrix.shard }}.txt
           test "$N" -eq $(( $2 - $1 + 1 ))

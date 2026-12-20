@@ -339,7 +339,7 @@ def build_story(cam):
     db1.parent = ibu.t['hr']; db2.parent = tet.t['hr']
     for d in (db1, db2): show_between_tree(d, W(112, -10), W(119, 10))
     ibu.at(0, (-4.5, -1.2, 0)); ibu.offstage(0, W(112, -12)); ibu.flipdir(0, 1)
-    ibu.walk(W(112, -12), W(113, 4), (-3.4, -1.0, 0), (-0.78, -0.62, APRON_Z))
+    ibu.walk(W(112, -12), W(113, 4), (-3.4, -1.0, 0), (-0.58, -0.86, APRON_Z))
     tet.at(W(112, -12), (1.95, 4.75, 0)); tet.offstage(W(112, -12), W(112, -11))
     tet.at(W(112, -11), (2.6, -1.8, 0)); tet.walk(W(112, -11), W(113, 6), (2.6, -1.8, 0), (1.05, -0.95, APRON_Z))
     tet.set_pose(W(112, -11), 'carry'); ibu.set_pose(W(112, -12), 'carry'); ibu.expr(0, 'open', 'flat', 'smile')
@@ -371,7 +371,7 @@ def build_story(cam):
     key_rot(spin, W(120), ((-2.20+3.20)/0.125, 0, 0)); key_rot(spin, W(121, 6), ((-2.20+2.90)/0.125, 0, 0))
 
     # ================= REVEAL =================
-    ibu.walk(W(127), W(133, 10), (-0.78, -0.62, APRON_Z), (-2.2, -1.9, 0))
+    ibu.walk(W(127), W(133, 10), (-0.58, -0.86, APRON_Z), (-2.2, -1.9, 0))
     kamu.set_pose(W(128), 'cheer'); kamu.expr(W(128), 'happy', 'up', 'open'); kamu.set_pose(W(133, 14), 'rest')
     tet.walk(W(127, 6), W(132), (1.05, -0.95, APRON_Z), (1.9, -1.5, 0.0))
     tet.flipdir(W(132), -1); tet.expr(W(130), 'squint', 'thick', 'smirk')  # he is plotting

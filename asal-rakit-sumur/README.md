@@ -42,7 +42,7 @@ Lihat `SOURCES.md`.
 ## Cara render
 - Actions → `asal-rakit-sumur` → Run workflow. Default: frame 1–1905, 32 sampel, 100 %.
 - Render ulang sebagian: isi `start`/`end`, dan `reuse_run_id` dengan id run lama supaya frame lain diambil dari sana.
-- Lokal: `blender -b -y --python blender/main.py -- --start 1 --end 96 --samples 32 --out render/frames`
+- Lokal: `blender -b -y --python blender/main.py -- --start 1 --end 96 --samples 24 --out render/frames`
 
 ## Isi folder
 - `blender/` main.py (CLI), lib.py, env.py (halaman desa), well.py (sumur per versi), rig.py (tokoh kartu), story.py (animasi per kata), camera.py
