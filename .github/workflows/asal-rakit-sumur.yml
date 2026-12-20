@@ -39,7 +39,7 @@ jobs:
         if: steps.bl.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/blender
-          curl -fsSL "https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz" | tar -xJ -C ~/blender --strip-components=1
+          F=blender-${BLENDER_VERSION}-linux-x64.tar.xz; ok=0; for u in https://download.blender.org/release/Blender4.2 https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2 https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2 https://mirror.clarkson.edu/blender/release/Blender4.2; do for t in 1 2 3; do curl -fsSL --retry 3 --retry-delay 10 -o /tmp/$F "$u/$F" && ok=1 && break 2; sleep $((RANDOM % 30 + 15)); done; done; test $ok = 1 && tar -xJf /tmp/$F -C ~/blender --strip-components=1
       - name: System libs
         run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
       - name: Frame range for this shard
@@ -71,7 +71,7 @@ jobs:
         uses: actions/cache@v4
         with: { path: ~/blender, key: 'blender-${{ env.BLENDER_VERSION }}-linux-x64' }
       - if: steps.bl.outputs.cache-hit != 'true'
-        run: mkdir -p ~/blender && curl -fsSL "https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz" | tar -xJ -C ~/blender --strip-components=1
+        run: mkdir -p ~/blender && F=blender-${BLENDER_VERSION}-linux-x64.tar.xz; ok=0; for u in https://download.blender.org/release/Blender4.2 https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2 https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2 https://mirror.clarkson.edu/blender/release/Blender4.2; do for t in 1 2 3; do curl -fsSL --retry 3 --retry-delay 10 -o /tmp/$F "$u/$F" && ok=1 && break 2; sleep $((RANDOM % 30 + 15)); done; done; test $ok = 1 && tar -xJf /tmp/$F -C ~/blender --strip-components=1
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
       - name: Scene data for R1 R5 R6 R7 R10
         run: |
