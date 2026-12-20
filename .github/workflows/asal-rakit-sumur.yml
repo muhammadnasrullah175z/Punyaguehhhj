@@ -1,0 +1,119 @@
+# Asal Rakit — Sumur Timba Berkerekan. Lives only in asal-rakit-sumur/ ; does not touch other workflows.
+name: asal-rakit-sumur
+on:
+  workflow_dispatch:
+    inputs:
+      start:   { description: 'First file frame (1-based)', default: '1' }
+      end:     { description: 'Last file frame (inclusive)', default: '1905' }
+      samples: { description: 'Cycles samples (32-64)', default: '32' }
+      pct:     { description: 'Resolution % (50 = test, 100 = final)', default: '100' }
+      reuse_run_id: { description: 'Optional: earlier run id whose frames-* artifacts fill frames outside start..end', default: '' }
+      assemble: { description: 'Run assemble (needs every frame 1..1905)', type: boolean, default: true }
+permissions:
+  contents: read
+  actions: read
+concurrency: { group: asal-rakit-sumur, cancel-in-progress: false }
+env:
+  PROJ: asal-rakit-sumur
+  BLENDER_VERSION: '4.2.3'
+  TOTAL_FRAMES: '1905'
+defaults:
+  run: { shell: bash }
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: asal-rakit-sumur }
+      - name: Blender cache
+        id: bl
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: 'blender-${{ env.BLENDER_VERSION }}-linux-x64' }
+      - name: Download Blender LTS
+        if: steps.bl.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          curl -fsSL "https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz" | tar -xJ -C ~/blender --strip-components=1
+      - name: System libs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+      - name: Frame range for this shard
+        id: r
+        run: |
+          R=$(python3 $PROJ/scripts/shard_range.py ${{ inputs.start || 1 }} ${{ inputs.end || 1905 }} 20 ${{ matrix.shard }})
+          echo "range=$R" >> $GITHUB_OUTPUT; echo "shard ${{ matrix.shard }}: $R"; nproc; free -g
+      - name: Render (Cycles CPU + OIDN)
+        if: steps.r.outputs.range != 'none'
+        run: |
+          set -- ${{ steps.r.outputs.range }}
+          cd $PROJ
+          T0=$(date +%s)
+          ~/blender/blender -b -y --python blender/main.py -- --start $1 --end $2 \
+            --samples ${{ inputs.samples || 32 }} --pct ${{ inputs.pct || 100 }} --out render/frames --cycles-device CPU 2>&1 | grep -E "rendered|Error|Traceback" || true
+          T1=$(date +%s); N=$(ls render/frames/*.png | wc -l)
+          echo "shard=${{ matrix.shard }} frames=$1-$2 rendered=$N seconds=$((T1-T0)) runner=$(nproc)cpu" | tee render/frames/shard_${{ matrix.shard }}.txt
+          test "$N" -eq $(( $2 - $1 + 1 ))
+      - uses: actions/upload-artifact@v4
+        if: steps.r.outputs.range != 'none'
+        with: { name: 'frames-${{ matrix.shard }}', path: '${{ env.PROJ }}/render/frames/', retention-days: 7, compression-level: 0 }
+
+  analyze:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: asal-rakit-sumur }
+      - id: bl
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: 'blender-${{ env.BLENDER_VERSION }}-linux-x64' }
+      - if: steps.bl.outputs.cache-hit != 'true'
+        run: mkdir -p ~/blender && curl -fsSL "https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz" | tar -xJ -C ~/blender --strip-components=1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+      - name: Scene data for R1 R5 R6 R7 R10
+        run: |
+          cd $PROJ
+          ~/blender/blender -b -y --python blender/main.py --python tests/analyze_scene.py -- --nograss 2>&1 | grep -E "analysis|Error|Traceback"
+          python3 tests/check_scene.py
+          python3 tests/check_tables.py
+      - uses: actions/upload-artifact@v4
+        with: { name: analysis, path: '${{ env.PROJ }}/render/*.json' }
+
+  sfx:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: asal-rakit-sumur }
+      - run: pip install -q numpy scipy
+      - name: Sound effects (ElevenLabs sound-generation, procedural fallback)
+        env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
+        run: cd $PROJ && python3 audio/sfx/make_sfx.py
+      - uses: actions/upload-artifact@v4
+        with: { name: sfx, path: '${{ env.PROJ }}/audio/sfx/gen/' }
+
+  assemble:
+    needs: [render, analyze, sfx]
+    if: ${{ inputs.assemble != false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: asal-rakit-sumur }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy scipy pillow pyloudnorm
+      - name: Frames from an earlier run (optional)
+        if: ${{ inputs.reuse_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with: { pattern: 'frames-*', merge-multiple: true, path: '${{ env.PROJ }}/render/frames', run-id: '${{ inputs.reuse_run_id }}', github-token: '${{ github.token }}' }
+      - name: Frames from this run (overwrite the re-rendered range)
+        uses: actions/download-artifact@v4
+        with: { pattern: 'frames-*', merge-multiple: true, path: '${{ env.PROJ }}/render/frames' }
+      - uses: actions/download-artifact@v4
+        with: { name: analysis, path: '${{ env.PROJ }}/render' }
+      - uses: actions/download-artifact@v4
+        with: { name: sfx, path: '${{ env.PROJ }}/audio/sfx/gen' }
+      - name: Finalize (R8 gate, R2 R4 R6, captions, audio mix, H.264)
+        run: cd $PROJ && bash scripts/finalize.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: video-final, path: '${{ env.PROJ }}/render/out/' }

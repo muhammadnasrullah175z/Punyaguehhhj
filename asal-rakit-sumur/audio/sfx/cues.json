@@ -1,0 +1,416 @@
+{
+ "sounds": {
+  "dig": [
+   "a steel hoe chopping into damp soil, single hit, close",
+   0.8
+  ],
+  "gush": [
+   "water suddenly gushing up from the ground with a splash",
+   1.6
+  ],
+  "whoosh": [
+   "quick cartoon whoosh, short swish",
+   0.6
+  ],
+  "thud": [
+   "person landing on dirt ground, soft thud with a little dust",
+   0.6
+  ],
+  "rope": [
+   "rope sliding through hands, bucket lowering into a well",
+   1.6
+  ],
+  "plop": [
+   "small bucket dropping into well water, deep splash with echo",
+   1.2
+  ],
+  "collapse": [
+   "dirt wall collapsing into a well, rumbling crumble of soil and stones",
+   2.2
+  ],
+  "mudsplash": [
+   "heavy clumps of mud falling into water, thick splash",
+   1.0
+  ],
+  "ring": [
+   "heavy concrete ring dropping and landing with a deep thump",
+   0.9
+  ],
+  "rain": [
+   "sudden heavy tropical rain on a village yard with a roll of thunder",
+   9.0
+  ],
+  "trickle": [
+   "muddy rainwater trickling over ground into a hole",
+   3.0
+  ],
+  "trowel": [
+   "trowel scraping wet cement on bricks, laying bricks",
+   2.5
+  ],
+  "bleat": [
+   "a single goat bleat, short and surprised",
+   1.0
+  ],
+  "bigsplash": [
+   "a goat falling into a well, big splash with echo",
+   1.4
+  ],
+  "laugh": [
+   "a man laughing loudly and mockingly, short hearty laugh",
+   1.8
+  ],
+  "bricks": [
+   "bricks being stacked one on another, clacking",
+   1.6
+  ],
+  "pour": [
+   "pouring a bucket of water onto the ground",
+   1.6
+  ],
+  "cement": [
+   "wet cement being poured and smoothed with a trowel",
+   2.4
+  ],
+  "flow": [
+   "water flowing down a small concrete gutter",
+   2.5
+  ],
+  "leaves": [
+   "dry leaves rustling and falling from a tree",
+   2.0
+  ],
+  "bird": [
+   "a bird flapping its wings and chirping as it flies past",
+   1.4
+  ],
+  "lid": [
+   "a wooden lid sliding over a well and landing with a thump",
+   1.2
+  ],
+  "creak": [
+   "a wooden hatch creaking open",
+   0.9
+  ],
+  "rub": [
+   "a rope rubbing and grinding against a rough stone edge while being pulled",
+   3.0
+  ],
+  "hammer": [
+   "hammer nailing wood posts, a few hits",
+   2.0
+  ],
+  "clank": [
+   "metal pulley wheel clanking into place",
+   0.8
+  ],
+  "pulley": [
+   "a metal pulley wheel spinning as rope runs over it, squeaky",
+   3.0
+  ],
+  "steps": [
+   "footsteps walking on dirt, a few steps",
+   1.6
+  ],
+  "sparkle": [
+   "magical sparkle chime, short",
+   1.0
+  ],
+  "reveal": [
+   "warm magical whoosh reveal with chimes",
+   2.0
+  ],
+  "tiptoe": [
+   "cartoon sneaky tiptoe footsteps",
+   1.6
+  ],
+  "clang": [
+   "a metal bucket slamming into a wooden beam, clang",
+   0.8
+  ],
+  "drench": [
+   "a bucket of water splashing down on a person, big splash",
+   1.4
+  ],
+  "flop": [
+   "a small cap falling on the ground, soft flop",
+   0.6
+  ],
+  "ambience": [
+   "calm rural Indonesian village yard ambience, distant chickens and birds, light breeze, no music",
+   22.0
+  ]
+ },
+ "cues": [
+  [
+   6,
+   "dig",
+   -6
+  ],
+  [
+   17,
+   "dig",
+   -6
+  ],
+  [
+   28,
+   "dig",
+   -6
+  ],
+  [
+   39,
+   "dig",
+   -6
+  ],
+  [
+   50,
+   "dig",
+   -6
+  ],
+  [
+   61,
+   "dig",
+   -6
+  ],
+  [
+   69,
+   "gush",
+   -4
+  ],
+  [
+   76,
+   "whoosh",
+   -10
+  ],
+  [
+   88,
+   "thud",
+   -8
+  ],
+  [
+   98,
+   "rope",
+   -10
+  ],
+  [
+   129,
+   "plop",
+   -8
+  ],
+  [
+   205,
+   "collapse",
+   -4
+  ],
+  [
+   217,
+   "mudsplash",
+   -8
+  ],
+  [
+   244,
+   "whoosh",
+   -10
+  ],
+  [
+   291,
+   "ring",
+   -6
+  ],
+  [
+   300,
+   "ring",
+   -8
+  ],
+  [
+   309,
+   "ring",
+   -8
+  ],
+  [
+   318,
+   "ring",
+   -9
+  ],
+  [
+   350,
+   "rain",
+   -6
+  ],
+  [
+   381,
+   "trickle",
+   -10
+  ],
+  [
+   465,
+   "trowel",
+   -10
+  ],
+  [
+   585,
+   "bleat",
+   -6
+  ],
+  [
+   638,
+   "bigsplash",
+   -4
+  ],
+  [
+   640,
+   "laugh",
+   -6
+  ],
+  [
+   660,
+   "bricks",
+   -8
+  ],
+  [
+   730,
+   "pour",
+   -8
+  ],
+  [
+   819,
+   "cement",
+   -9
+  ],
+  [
+   864,
+   "pour",
+   -10
+  ],
+  [
+   905,
+   "flow",
+   -10
+  ],
+  [
+   945,
+   "leaves",
+   -9
+  ],
+  [
+   939,
+   "bird",
+   -8
+  ],
+  [
+   983,
+   "plop",
+   -12
+  ],
+  [
+   997,
+   "laugh",
+   -6
+  ],
+  [
+   1038,
+   "whoosh",
+   -10
+  ],
+  [
+   1055,
+   "lid",
+   -6
+  ],
+  [
+   1080,
+   "creak",
+   -8
+  ],
+  [
+   1107,
+   "rub",
+   -8
+  ],
+  [
+   1195,
+   "hammer",
+   -7
+  ],
+  [
+   1215,
+   "clank",
+   -6
+  ],
+  [
+   1223,
+   "pulley",
+   -10
+  ],
+  [
+   1285,
+   "pulley",
+   -8
+  ],
+  [
+   1347,
+   "steps",
+   -9
+  ],
+  [
+   1399,
+   "mudsplash",
+   -10
+  ],
+  [
+   1416,
+   "mudsplash",
+   -10
+  ],
+  [
+   1437,
+   "laugh",
+   -6
+  ],
+  [
+   1485,
+   "sparkle",
+   -8
+  ],
+  [
+   1548,
+   "reveal",
+   -8
+  ],
+  [
+   1629,
+   "tiptoe",
+   -8
+  ],
+  [
+   1651,
+   "whoosh",
+   -8
+  ],
+  [
+   1651,
+   "pulley",
+   -9
+  ],
+  [
+   1660,
+   "clang",
+   -4
+  ],
+  [
+   1669,
+   "drench",
+   -3
+  ],
+  [
+   1685,
+   "flop",
+   -8
+  ],
+  [
+   1770,
+   "pulley",
+   -12
+  ]
+ ]
+}

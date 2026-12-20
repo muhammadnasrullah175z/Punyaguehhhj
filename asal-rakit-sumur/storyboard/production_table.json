@@ -1,0 +1,291 @@
+{
+ "rows": [
+  {
+   "sentence": "Kalau kamu gali lubang sampai ketemu air, lalu turunkan ember bertali, kamu sudah punya sumur,",
+   "frames": [
+    13,
+    184
+   ],
+   "round": 0,
+   "version": "v0 lubang + ember bertali",
+   "gag": "Kamu mencangkul, air menyembur, Kamu melompat kaget lalu menurunkan ember",
+   "gag_frame": 70,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "tapi dindingnya longsor, embermu terkubur.",
+   "frames": [
+    190,
+    259
+   ],
+   "round": 1,
+   "version": "v0",
+   "gag": "Dinding tanah runtuh, ember tertimbun, Kamu menarik tali kosong",
+   "gag_frame": 206,
+   "problem_word": "longsor,",
+   "problem_word_frame": 208,
+   "problem_visible_frame": 206,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Jadi kamu lapisi dindingnya pakai cincin beton,",
+   "frames": [
+    274,
+    343
+   ],
+   "round": 1,
+   "version": "v1 + cincin beton",
+   "gag": "Cincin beton jatuh satu-satu dan pas masuk, Kamu bergaya bangga",
+   "gag_frame": 292,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "cuma tiap hujan air kotor merembes dari atas.",
+   "frames": [
+    349,
+    433
+   ],
+   "round": 2,
+   "version": "v1",
+   "gag": "Hujan deras, air keruh mengalir dari permukaan masuk ke sumur",
+   "gag_frame": 351,
+   "problem_word": "merembes",
+   "problem_word_frame": 403,
+   "problem_visible_frame": 382,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Makanya TIGA METER teratas kamu bikin kedap pakai bata dan semen.",
+   "frames": [
+    448,
+    544
+   ],
+   "round": 2,
+   "version": "v2 + 3 m teratas kedap",
+   "gag": "Kamu menyemen bata di dinding atas, papan \"3 METER\" muncul",
+   "gag_frame": 466,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Ternyata lubangnya rata tanah dan kambingmu nyemplung.",
+   "frames": [
+    562,
+    646
+   ],
+   "round": 3,
+   "version": "v2",
+   "gag": "Kambing berjalan santai lalu nyemplung, Tetangga terbahak",
+   "gag_frame": 629,
+   "problem_word": "nyemplung.",
+   "problem_word_frame": 631,
+   "problem_visible_frame": 629,
+   "neighbor": "ejek #1 (tertawa sambil ngopi)"
+  },
+  {
+   "sentence": "Jadi kamu tinggikan bibir sumurnya,",
+   "frames": [
+    655,
+    706
+   ],
+   "round": 3,
+   "version": "v3 + bibir sumur",
+   "gag": "Bata ditumpuk jadi bibir sumur, kambing keluar basah",
+   "gag_frame": 661,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "tapi air tumpahan menggenang lalu meresap balik.",
+   "frames": [
+    721,
+    790
+   ],
+   "round": 4,
+   "version": "v3",
+   "gag": "Air tumpahan menggenang di tanah lalu panah meresap balik ke dinding",
+   "gag_frame": 737,
+   "problem_word": "menggenang",
+   "problem_word_frame": 745,
+   "problem_visible_frame": 737,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Makanya kamu cor lantai SEMETER miring keluar pakai saluran buang.",
+   "frames": [
+    808,
+    919
+   ],
+   "round": 4,
+   "version": "v4 + lantai miring + saluran",
+   "gag": "Lantai cor miring, air tumpahan mengalir ke saluran buang",
+   "gag_frame": 820,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Cuma daun dan kotoran burung masih jatuh ke dalam.",
+   "frames": [
+    934,
+    1012
+   ],
+   "round": 5,
+   "version": "v4",
+   "gag": "Daun berguguran dan burung lewat menjatuhkan kotoran ke sumur, Tetangga tertawa",
+   "gag_frame": 946,
+   "problem_word": "kotoran",
+   "problem_word_frame": 964,
+   "problem_visible_frame": 958,
+   "neighbor": "ejek #2"
+  },
+  {
+   "sentence": "Jadi kamu pasang tutup yang rapat,",
+   "frames": [
+    1033,
+    1087
+   ],
+   "round": 5,
+   "version": "v5 + tutup rapat",
+   "gag": "Tutup kayu digeser menutup sumur, daun berikutnya mental",
+   "gag_frame": 1056,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "tapi talinya menggesek bibir sumur dan tanganmu pegal.",
+   "frames": [
+    1087,
+    1174
+   ],
+   "round": 6,
+   "version": "v5",
+   "gag": "Tali menggesek bibir sumur sampai berserabut, Kamu berkeringat dan pegal",
+   "gag_frame": 1108,
+   "problem_word": "menggesek",
+   "problem_word_frame": 1108,
+   "problem_visible_frame": 1091,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Makanya kamu pasang kerekan.",
+   "frames": [
+    1192,
+    1231
+   ],
+   "round": 6,
+   "version": "v6 + tiang + kerekan",
+   "gag": "Tiang dipaku, kerekan muncul berputar",
+   "gag_frame": 1196,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Bebannya sama, tapi kamu menarik ke bawah pakai berat badan.",
+   "frames": [
+    1243,
+    1339
+   ],
+   "round": 6,
+   "version": "v6",
+   "gag": "Panah gaya ke bawah, Kamu menarik dengan bobot badan dan tersenyum",
+   "gag_frame": 1288,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Ternyata orang-orang mencelupkan ember sendiri yang kotor.",
+   "frames": [
+    1360,
+    1444
+   ],
+   "round": 7,
+   "version": "v6",
+   "gag": "Ibu dan Tetangga mencelupkan ember sendiri yang berlumpur, cipratan lumpur, Tetangga tertawa",
+   "gag_frame": 1350,
+   "problem_word": "mencelupkan",
+   "problem_word_frame": 1393,
+   "problem_visible_frame": 1389,
+   "neighbor": "ejek #3"
+  },
+  {
+   "sentence": "Jadi kamu ikat satu ember khusus di tali kerekan.",
+   "frames": [
+    1462,
+    1534
+   ],
+   "round": 7,
+   "version": "v7 + ember khusus terikat",
+   "gag": "Ember lama hilang, ember khusus berkilau terikat di tali kerekan",
+   "gag_frame": 1475,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "Orang kesehatan menyebutnya sumur gali terlindung.",
+   "frames": [
+    1549,
+    1621
+   ],
+   "round": 7,
+   "version": "v7 (nama resmi)",
+   "gag": "Papan nama \"SUMUR GALI TERLINDUNG\" muncul, semua bagian disorot",
+   "gag_frame": 1549,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  },
+  {
+   "sentence": "(tanpa narasi: jeda payoff 3.6 s)",
+   "frames": [
+    1628,
+    1734
+   ],
+   "round": 8,
+   "version": "v7",
+   "gag": "PAYOFF: Tetangga diam-diam menarik tali kerekan, ember menghantam palang, airnya mengguyur dirinya; pecinya jatuh",
+   "gag_frame": 1661,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": "payoff karma (disiram air ember sendiri)"
+  },
+  {
+   "sentence": "Selamat, kamu sudah menciptakan sumur timba berkerekan. Dan begitulah",
+   "frames": [
+    1735,
+    1864
+   ],
+   "round": 8,
+   "version": "v7",
+   "gag": "Penutup: Kamu memamerkan sumur, Tetangga basah kuyup di latar",
+   "gag_frame": 1735,
+   "problem_word": null,
+   "problem_word_frame": null,
+   "problem_visible_frame": null,
+   "neighbor": ""
+  }
+ ],
+ "payoff_after_name_reveal": true,
+ "payoff_type": "disiram air ember sendiri lewat kerekan"
+}

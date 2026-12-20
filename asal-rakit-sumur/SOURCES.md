@@ -1,0 +1,13 @@
+# Sumber fakta untuk setiap alasan desain
+
+| Bagian | Klaim di video | Sumber |
+|---|---|---|
+| Lapisan dinding | Lapisan permanen (mis. cincin beton) mencegah dinding galian runtuh | WaterAid, *Technology notes* (2008), bagian Hand-dug wells: “provide a permanent supporting lining … prevent them from collapsing”; “pre-cast concrete rings” — https://sswm.info/sites/default/files/reference_attachments/WATERAID%202008.%20Technology%20notes.pdf |
+| 3 m teratas kedap | Ruang di balik ±3 m teratas cincin diisi lempung/beton | WaterAid (2008): “The space behind the top three metres, or so, of the well rings should be backfilled … with puddled clay, or concrete” — URL sama |
+| Bibir sumur | Cincin menonjol ±1 m di atas lantai | WaterAid (2008): “the well rings should project about one metre above a concrete apron” |
+| Lantai miring + saluran | Lantai beton mencegah air permukaan merembes, miring menjauh, dialirkan ke saluran dan resapan | WaterAid (2008): “This apron provides a sanitary seal … should slope away from it and drain into a channel which discharges into a soakaway”; WHO TN 1 *Cleaning hand-dug wells* (2013) langkah 6–7 — https://www.who.int/docs/default-source/wash-documents/wash-in-emergencies/technical-notes-on-wash-in-emergencies/who-tn-01-cleaning-and-disinfecting-wells.pdf |
+| Tutup | Sumur perlu tutup | WHO TN 1: “Provide a cover for the well”; WaterAid (2008): “concrete cover slab to reduce the possibility of contamination” |
+| Ember khusus terikat | Ember diikat ke kerekan/windlass dan hanya dipakai untuk sumur itu; ember pribadi jadi risiko | WHO, *Sanitary inspection form – Dug well with a windlass*: “Do individuals use their own buckets …”; “The bucket should be fixed to the windlass … and used only for the collection of drinking-water” — https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/water-safety-planning/sanitary-inspection-packages/2.-dug-well-with-a-windlass_web.pdf?sfvrsn=c6cbf110_5 |
+| Hewan | Hewan bisa mencemari/merusak sumur | WHO sanitary inspection form, butir pagar/penghalang hewan — URL sama |
+| Kerekan | Katrol tetap tidak mengurangi beban (keuntungan mekanis 1) tetapi membalik arah tarikan, jadi kamu menarik ke bawah dengan berat badan | OpenStax *Physics*, 9.3 Simple Machines (bagian pulleys) — https://openstax.org/books/physics/pages/9-3-simple-machines |
+| Nama | “Sumur terlindung” adalah kategori sumber air minum layak dalam statistik BPS | BPS SIRuSA, variabel Sumur Terlindungi — https://sirusa.web.bps.go.id/metadata/variabel/157103 . Catatan: BPS tidak memuat kriteria konstruksi rinci; PDF pedoman Riskesdas Kemenkes tidak bisa dibuka dari lingkungan kerja, jadi video tidak mengklaim definisi konstruksi resmi Kemenkes. |
