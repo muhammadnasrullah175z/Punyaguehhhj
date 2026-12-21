@@ -1,0 +1,13 @@
+name: tes-paralel
+on: workflow_dispatch
+jobs:
+  tes:
+    name: "job ${{ matrix.n }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        n: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - run: echo "mulai $(date -u +%T)"; nproc; sleep 180; echo "selesai $(date -u +%T)"
