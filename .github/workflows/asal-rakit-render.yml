@@ -1,0 +1,86 @@
+# Dipasang otomatis oleh skill render-asal-rakit. Jangan diedit manual:
+# perubahan di sini akan ditimpa saat skill menyinkronkan workflow.
+name: asal-rakit-render
+run-name: "render ${{ inputs.render_id }} batch ${{ inputs.batch }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      render_id:   { description: "ID render", required: true, type: string }
+      batch:       { description: "Nomor batch", required: true, type: string }
+      episode_dir: { description: "episodes/NN-nama-benda", required: true, type: string }
+      sha:         { description: "Commit SHA repo privat (tag epNN-siap-render)", required: true, type: string }
+      release_tag: { description: "Tag rilis sementara untuk hasil shard", required: true, type: string }
+      shards:      { description: "JSON daftar shard [{n,s,e}]", required: true, type: string }
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    name: "shard ${{ matrix.shard.n }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    env:
+      SHARD_N: ${{ matrix.shard.n }}
+      SHARD_S: ${{ matrix.shard.s }}
+      SHARD_E: ${{ matrix.shard.e }}
+      EPISODE_DIR: ${{ inputs.episode_dir }}
+      SRC_SHA: ${{ inputs.sha }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      RENDER_ID: ${{ inputs.render_id }}
+    steps:
+      - name: Ambil skrip render
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: farm
+          persist-credentials: false
+
+      - name: Ambil kode episode (repo privat, tidak disimpan)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: muhammadnasrullah175z/Asal-rakit
+          ref: ${{ inputs.sha }}
+          token: ${{ secrets.ASAL_RAKIT_TOKEN }}
+          path: src
+          persist-credentials: false
+          lfs: false
+
+      - name: Baca render.json
+        id: cfg
+        run: python3 farm/render/job.py config
+
+      - name: Cache Blender
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/blender
+          key: blender-${{ steps.cfg.outputs.blender_sha256 }}
+
+      - name: Pasang Blender
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: python3 farm/render/job.py install
+
+      - name: Pasang dependensi
+        run: |
+          sudo apt-get update -qq > /dev/null
+          sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1 > /dev/null
+
+      - name: Render shard
+        run: python3 farm/render/job.py render
+
+      - name: Upload hasil shard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(printf '%03d' "$SHARD_N")
+          gh release upload "$RELEASE_TAG" "out/shard_${N}.mp4" "out/shard_${N}.json" --clobber -R "$GITHUB_REPOSITORY"
+
+      - name: Hapus kode privat dari runner
+        if: always()
+        run: rm -rf src frames out
