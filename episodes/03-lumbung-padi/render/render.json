@@ -1,0 +1,140 @@
+{
+  "episode": "03-lumbung-padi",
+  "blender": "5.2.3 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 48,
+  "adaptive_sampling": true,
+  "denoiser": "OPENIMAGEDENOISE",
+  "max_bounces": 6,
+  "seed": 303,
+  "color": {
+    "view_transform": "AgX",
+    "look": "AgX - Very High Contrast"
+  },
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "total_frames_source": "episodes/03-lumbung-padi/audio/timing.json:total_frames",
+  "total_frames": 3024,
+  "duration_s": 100.8,
+  "frame_name": "f_%04d.png",
+  "frames_dir": "episodes/03-lumbung-padi/render/frames",
+  "audio": "episodes/03-lumbung-padi/audio/final/mix.wav",
+  "captions": "episodes/03-lumbung-padi/render/caption.ass",
+  "render_range_cmd": "scripts/render_range.sh episodes/03-lumbung-padi {start} {end} {threads}",
+  "blender_cmd": "blender --factory-startup -b --python-exit-code 1 -P episodes/03-lumbung-padi/blender/scene.py -- --start {start} --end {end} --threads {threads} --samples 48 --pct 100 --out episodes/03-lumbung-padi/render/frames",
+  "finalize_cmd": "scripts/finalize.sh episodes/03-lumbung-padi",
+  "postrender_tests_cmd": "python3 core/tests/run_postrender.py episodes/03-lumbung-padi",
+  "benchmark_4_threads": {
+    "machine": "16 vCPU (model tidak dilaporkan oleh lscpu), 32 GB RAM, Linux; diukur tanpa proses berat lain",
+    "scene_build_s_per_job": 58,
+    "frame_s": {
+      "1566 biasa (siang, 1 tokoh, lumbung penuh)": 240,
+      "175 hujan + karung + tokoh": 245,
+      "2886 terberat (malam, obor, kunang-kunang, 2 tokoh)": 307
+    },
+    "estimate_total_cpu_hours_4_threads": 215
+  },
+  "blender_version": "5.2.3",
+  "blender_url": "https://download.blender.org/release/Blender5.2/blender-5.2.3-linux-x64.tar.xz",
+  "blender_sha256": "78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec",
+  "frame_start": 1,
+  "frame_end": 3024,
+  "render_command": [
+    "{blender}",
+    "--factory-startup",
+    "-b",
+    "--python-exit-code",
+    "1",
+    "-P",
+    "{episode_dir}/blender/scene.py",
+    "--",
+    "--start",
+    "{start}",
+    "--end",
+    "{end}",
+    "--threads",
+    "{threads}",
+    "--samples",
+    "{samples}",
+    "--pct",
+    "100",
+    "--out",
+    "{frames_dir}"
+  ],
+  "audio_final": "episodes/03-lumbung-padi/audio/final/mix.wav",
+  "benchmark": {
+    "normal_s_per_frame": 245,
+    "heavy_s_per_frame": 307,
+    "threads": 4,
+    "machine": "16 vCPU (model tidak dilaporkan oleh lscpu), 32 GB RAM, Linux; diukur tanpa proses berat lain"
+  },
+  "heavy_ranges": [
+    [
+      2483,
+      3024
+    ]
+  ],
+  "prerender_qc": {
+    "status": "lulus",
+    "report": "episodes/03-lumbung-padi/qc/tes_prarender.txt"
+  },
+  "package_test": {
+    "status": "lulus",
+    "frames": [
+      2880,
+      2889
+    ],
+    "report": "episodes/03-lumbung-padi/render/uji_potongan.md"
+  },
+  "finalize_command": [
+    "bash",
+    "-c",
+    "ffmpeg -nostdin -hide_banner -loglevel error -y -i {video} -i {audio} -map 0:v:0 -map 1:a:0 -vf \"ass=episodes/03-lumbung-padi/render/caption.ass:fontsdir={root}/core/assets/fonts,format=yuv420p\" -c:v libx264 -preset slow -crf 17 -r {fps} -c:a aac -b:a 192k -ar 48000 -movflags +faststart {out} && F=$(dirname {out})/frames && mkdir -p $F && ffmpeg -nostdin -loglevel error -y -i {video} -start_number 1 $F/f_%04d.png"
+  ],
+  "postrender_tests": [
+    {
+      "name": "R8",
+      "cmd": [
+        "bash",
+        "-c",
+        "pip install -q -r requirements.txt >/dev/null 2>&1; python3 core/tests/r08_frame_lengkap.py {episode_dir} $(dirname {video})/frames"
+      ]
+    },
+    {
+      "name": "R2",
+      "cmd": [
+        "bash",
+        "-c",
+        "pip install -q -r requirements.txt >/dev/null 2>&1; python3 core/tests/r02_hal_baru.py {episode_dir} $(dirname {video})/frames"
+      ]
+    },
+    {
+      "name": "R4",
+      "cmd": [
+        "bash",
+        "-c",
+        "pip install -q -r requirements.txt >/dev/null 2>&1; python3 core/tests/r04_putih.py {episode_dir} $(dirname {video})/frames"
+      ]
+    },
+    {
+      "name": "R6",
+      "cmd": [
+        "bash",
+        "-c",
+        "pip install -q -r requirements.txt >/dev/null 2>&1; python3 core/tests/r06_bayangan_wajah.py {episode_dir} $(dirname {video})/frames"
+      ]
+    },
+    {
+      "name": "cek video",
+      "cmd": [
+        "bash",
+        "-c",
+        "pip install -q -r requirements.txt >/dev/null 2>&1; python3 core/tests/cek_video.py {episode_dir} {video}"
+      ]
+    }
+  ]
+}

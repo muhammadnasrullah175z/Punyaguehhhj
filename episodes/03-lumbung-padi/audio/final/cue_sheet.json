@@ -1,0 +1,251 @@
+{
+ "durasi_s": 100.8,
+ "target_s": 100.8,
+ "frame": 3024,
+ "cue": [
+  {
+   "nama": "suasana-desa-siang",
+   "frame": 1,
+   "sampai": 2583,
+   "gain_db": -7.0,
+   "loop": true
+  },
+  {
+   "nama": "karung-jatuh",
+   "frame": 12,
+   "gain_db": 7.8,
+   "beat": "O"
+  },
+  {
+   "nama": "karung-jatuh",
+   "frame": 40,
+   "gain_db": 7.8,
+   "beat": "O"
+  },
+  {
+   "nama": "karung-jatuh",
+   "frame": 66,
+   "gain_db": 8.8,
+   "beat": "O"
+  },
+  {
+   "nama": "karung-jatuh",
+   "frame": 92,
+   "gain_db": 8.8,
+   "beat": "O"
+  },
+  {
+   "nama": "karung-jatuh",
+   "frame": 115,
+   "gain_db": 11.8,
+   "beat": "O"
+  },
+  {
+   "nama": "hujan-deras",
+   "frame": 159,
+   "sampai": 331,
+   "gain_db": 1.4,
+   "loop": true
+  },
+  {
+   "nama": "palu-kayu",
+   "frame": 283,
+   "gain_db": 1.8,
+   "beat": "P1s"
+  },
+  {
+   "nama": "alang-alang-gemerisik",
+   "frame": 304,
+   "gain_db": 15.4,
+   "beat": "P1s"
+  },
+  {
+   "nama": "air-meresap",
+   "frame": 430,
+   "gain_db": -7.6,
+   "beat": "P2m"
+  },
+  {
+   "nama": "tawa-tetangga-1",
+   "frame": 454,
+   "gain_db": -10.7,
+   "beat": "P2m"
+  },
+  {
+   "nama": "angkat-papan",
+   "frame": 538,
+   "gain_db": 0.4,
+   "beat": "P2s"
+  },
+  {
+   "nama": "tikus-cicit",
+   "frame": 658,
+   "gain_db": -8.6,
+   "beat": "P3m"
+  },
+  {
+   "nama": "tikus-memanjat",
+   "frame": 682,
+   "gain_db": -5.6,
+   "beat": "P3m"
+  },
+  {
+   "nama": "tikus-cicit",
+   "frame": 793,
+   "gain_db": -8.6,
+   "beat": "P3m"
+  },
+  {
+   "nama": "piringan-dipasang",
+   "frame": 910,
+   "gain_db": 7.2,
+   "beat": "P3s"
+  },
+  {
+   "nama": "tikus-memanjat",
+   "frame": 949,
+   "gain_db": -5.6,
+   "beat": "P3s"
+  },
+  {
+   "nama": "tikus-mentok",
+   "frame": 970,
+   "gain_db": 8.1,
+   "beat": "P3s"
+  },
+  {
+   "nama": "hujan-tempias",
+   "frame": 1013,
+   "sampai": 1207,
+   "gain_db": 11.9,
+   "loop": true
+  },
+  {
+   "nama": "tawa-tetangga-2",
+   "frame": 1084,
+   "gain_db": -8.4,
+   "beat": "P4m"
+  },
+  {
+   "nama": "atap-melengkung",
+   "frame": 1168,
+   "gain_db": 16.1,
+   "beat": "P4s"
+  },
+  {
+   "nama": "whoosh-transisi",
+   "frame": 1225,
+   "gain_db": -14.8,
+   "beat": "P4s"
+  },
+  {
+   "nama": "burung-masuk",
+   "frame": 1309,
+   "gain_db": 25.6,
+   "beat": "P5m"
+  },
+  {
+   "nama": "anyaman-bambu",
+   "frame": 1423,
+   "gain_db": 10.4,
+   "beat": "P5s"
+  },
+  {
+   "nama": "karung-mentok-dinding",
+   "frame": 1576,
+   "gain_db": 28.2,
+   "beat": "P6m"
+  },
+  {
+   "nama": "tawa-tetangga-3",
+   "frame": 1591,
+   "gain_db": -3.4,
+   "beat": "P6m"
+  },
+  {
+   "nama": "gergaji-lubang",
+   "frame": 1645,
+   "gain_db": -8.2,
+   "beat": "P6s"
+  },
+  {
+   "nama": "padi-dituang",
+   "frame": 1783,
+   "gain_db": -5.8,
+   "beat": "P6s"
+  },
+  {
+   "nama": "tawa-tetangga-4",
+   "frame": 1927,
+   "gain_db": -11.1,
+   "beat": "P7m"
+  },
+  {
+   "nama": "jemur-padi",
+   "frame": 1996,
+   "gain_db": 15.1,
+   "beat": "P7s"
+  },
+  {
+   "nama": "langkah-tanah",
+   "frame": 2125,
+   "gain_db": 8.4,
+   "beat": "P8m"
+  },
+  {
+   "nama": "balai-bambu",
+   "frame": 2275,
+   "gain_db": 33.4,
+   "beat": "P8s"
+  },
+  {
+   "nama": "whoosh-transisi",
+   "frame": 2370,
+   "gain_db": -14.8,
+   "beat": "N"
+  },
+  {
+   "nama": "kentongan-sting",
+   "frame": 2479,
+   "gain_db": 4.9,
+   "beat": "N"
+  },
+  {
+   "nama": "jangkrik-malam",
+   "frame": 2583,
+   "sampai": 3024,
+   "gain_db": -6.5,
+   "loop": true
+  },
+  {
+   "nama": "panjat-diam",
+   "frame": 2641,
+   "gain_db": 1.6,
+   "beat": "K1"
+  },
+  {
+   "nama": "kepala-mentok",
+   "frame": 2683,
+   "gain_db": 12.8,
+   "beat": "K1"
+  },
+  {
+   "nama": "sarung-tersangkut",
+   "frame": 2695,
+   "gain_db": 15.8,
+   "beat": "K1"
+  },
+  {
+   "nama": "kentongan-sting",
+   "frame": 2821,
+   "gain_db": 8.9,
+   "beat": "K2"
+  },
+  {
+   "nama": "tikus-cicit",
+   "frame": 2812,
+   "gain_db": -10.6,
+   "beat": "K2"
+  }
+ ]
+}

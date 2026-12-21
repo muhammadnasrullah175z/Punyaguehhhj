@@ -1,0 +1,106 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Noto Sans ExtraBold,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.10,0:00:01.20,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Kalau kamu tumpuk
+Dialogue: 0,0:00:01.20,0:00:02.20,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}sepuluh karung padi
+Dialogue: 0,0:00:02.20,0:00:03.10,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}di halaman,
+Dialogue: 0,0:00:03.10,0:00:03.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}kamu sudah punya
+Dialogue: 0,0:00:03.80,0:00:04.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}lumbung.
+Dialogue: 0,0:00:04.90,0:00:05.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Tapi begitu hujan
+Dialogue: 0,0:00:05.80,0:00:06.50,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}turun,
+Dialogue: 0,0:00:06.50,0:00:07.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}semua karungnya basah
+Dialogue: 0,0:00:07.80,0:00:08.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}kuyup.
+Dialogue: 0,0:00:08.90,0:00:09.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Jadi kamu pasang
+Dialogue: 0,0:00:09.80,0:00:10.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}atap alang-alang di
+Dialogue: 0,0:00:10.80,0:00:11.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}atas empat tiang
+Dialogue: 0,0:00:11.60,0:00:12.50,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}kayu.
+Dialogue: 0,0:00:12.60,0:00:13.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Cuma,
+Dialogue: 0,0:00:13.40,0:00:14.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}karung paling bawah
+Dialogue: 0,0:00:14.30,0:00:15.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}menyedot lembap dari
+Dialogue: 0,0:00:15.40,0:00:16.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}tanah.
+Dialogue: 0,0:00:16.30,0:00:17.50,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Makanya padinya kamu
+Dialogue: 0,0:00:17.50,0:00:18.20,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}angkat ke lantai
+Dialogue: 0,0:00:18.20,0:00:18.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}papan,
+Dialogue: 0,0:00:18.70,0:00:20.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}satu setengah meter
+Dialogue: 0,0:00:20.00,0:00:21.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}di atas tanah.
+Dialogue: 0,0:00:21.60,0:00:22.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Ternyata tikus jago
+Dialogue: 0,0:00:22.70,0:00:23.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}memanjat tiang,
+Dialogue: 0,0:00:23.80,0:00:24.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}dan seekor tikus
+Dialogue: 0,0:00:24.80,0:00:25.63,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}bisa makan dua
+Dialogue: 0,0:00:25.63,0:00:26.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}puluh lima gram
+Dialogue: 0,0:00:26.40,0:00:27.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}padi sehari.
+Dialogue: 0,0:00:27.90,0:00:28.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Jadi di ujung
+Dialogue: 0,0:00:28.70,0:00:29.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}atas setiap tiang
+Dialogue: 0,0:00:29.70,0:00:30.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}kamu pasang piringan
+Dialogue: 0,0:00:30.60,0:00:31.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}kayu lebar,
+Dialogue: 0,0:00:31.60,0:00:33.20,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}dan tikusnya mentok.
+Dialogue: 0,0:00:33.50,0:00:34.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Tapi kalau hujannya
+Dialogue: 0,0:00:34.30,0:00:35.10,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}miring,
+Dialogue: 0,0:00:35.10,0:00:36.10,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}airnya tempias ke
+Dialogue: 0,0:00:36.10,0:00:37.10,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}lantai.
+Dialogue: 0,0:00:37.10,0:00:38.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Jadi atapnya kamu
+Dialogue: 0,0:00:38.00,0:00:38.90,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}panjangkan,
+Dialogue: 0,0:00:38.90,0:00:40.20,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}melengkung turun melewati
+Dialogue: 0,0:00:40.20,0:00:41.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}lantai,
+Dialogue: 0,0:00:41.00,0:00:42.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}seperti topi besar.
+Dialogue: 0,0:00:42.80,0:00:43.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Cuma,
+Dialogue: 0,0:00:43.60,0:00:44.50,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}burung masih masuk
+Dialogue: 0,0:00:44.50,0:00:45.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}lewat celah dan
+Dialogue: 0,0:00:45.30,0:00:46.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}mematuki gabah.
+Dialogue: 0,0:00:46.90,0:00:48.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Makanya dindingnya kamu
+Dialogue: 0,0:00:48.00,0:00:49.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}tutup rapat pakai
+Dialogue: 0,0:00:49.00,0:00:50.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}anyaman bambu.
+Dialogue: 0,0:00:50.60,0:00:51.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Ternyata sekarang kamu
+Dialogue: 0,0:00:51.60,0:00:52.50,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}sendiri nggak bisa
+Dialogue: 0,0:00:52.50,0:00:53.90,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}memasukkan padi.
+Dialogue: 0,0:00:54.10,0:00:55.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Jadi kamu buka
+Dialogue: 0,0:00:55.00,0:00:56.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}satu lubang kecil,
+Dialogue: 0,0:00:56.30,0:00:57.10,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}tinggi di ujung
+Dialogue: 0,0:00:57.10,0:00:57.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}atap,
+Dialogue: 0,0:00:57.60,0:00:58.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}yang cuma dipakai
+Dialogue: 0,0:00:58.40,0:00:59.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}dua kali setahun
+Dialogue: 0,0:00:59.40,0:01:00.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}waktu panen.
+Dialogue: 0,0:01:00.70,0:01:01.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Tapi padi yang
+Dialogue: 0,0:01:01.40,0:01:02.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}baru dipanen masih
+Dialogue: 0,0:01:02.30,0:01:03.10,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}basah,
+Dialogue: 0,0:01:03.10,0:01:03.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}dan di dalam
+Dialogue: 0,0:01:03.60,0:01:05.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}lumbung bisa berjamur.
+Dialogue: 0,0:01:05.50,0:01:06.50,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Makanya padinya kamu
+Dialogue: 0,0:01:06.50,0:01:07.50,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}jemur dulu,
+Dialogue: 0,0:01:07.50,0:01:08.50,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}sampai kadar airnya
+Dialogue: 0,0:01:08.50,0:01:09.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}empat belas persen
+Dialogue: 0,0:01:09.40,0:01:10.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}atau kurang.
+Dialogue: 0,0:01:10.80,0:01:11.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Terakhir,
+Dialogue: 0,0:01:11.70,0:01:12.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}kolong di bawah
+Dialogue: 0,0:01:12.40,0:01:13.40,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}lantai kosong,
+Dialogue: 0,0:01:13.40,0:01:14.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}padahal teduh.
+Dialogue: 0,0:01:14.90,0:01:15.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Jadi kamu pasang
+Dialogue: 0,0:01:15.80,0:01:17.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}balai-balai bambu buat
+Dialogue: 0,0:01:17.00,0:01:18.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}duduk dan menerima
+Dialogue: 0,0:01:18.00,0:01:19.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}tamu.
+Dialogue: 0,0:01:19.10,0:01:19.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Orang Sasak di
+Dialogue: 0,0:01:19.70,0:01:20.80,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Lombok punya bangunan
+Dialogue: 0,0:01:20.80,0:01:22.20,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}persis begini.
+Dialogue: 0,0:01:22.20,0:01:23.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Namanya lumbung,
+Dialogue: 0,0:01:23.30,0:01:23.90,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}dan piringan
+Dialogue: 0,0:01:23.90,0:01:26.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}anti-tikusnya disebut jelepreng.
+Dialogue: 0,0:01:26.40,0:01:27.20,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Malamnya,
+Dialogue: 0,0:01:27.20,0:01:28.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}ada yang diam-diam
+Dialogue: 0,0:01:28.00,0:01:29.20,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}memanjat tiang…
+Dialogue: 0,0:01:30.60,0:01:32.50,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Ternyata jelepreng juga
+Dialogue: 0,0:01:32.50,0:01:33.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}ampuh menahan tikus
+Dialogue: 0,0:01:33.70,0:01:35.00,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}yang lebih besar.
+Dialogue: 0,0:01:35.00,0:01:35.90,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Selamat!
+Dialogue: 0,0:01:35.90,0:01:36.30,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Kamu sudah
+Dialogue: 0,0:01:36.30,0:01:38.60,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}menciptakan lumbung padi.
+Dialogue: 0,0:01:38.60,0:01:39.70,Cap,,0,0,0,,{\an5\pos(540,1344)\fscx85\fscy85\t(0,80,\fscx100\fscy100)}Dan begitulah.

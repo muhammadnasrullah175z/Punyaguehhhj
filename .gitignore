@@ -1,0 +1,9 @@
+# frame render, video, cache
+**/frames/
+*.mp4
+!style/**/*.mp4
+**/__pycache__/
+*.blend1
+*.tmp
+/tmp/
+qc/still/*.exr

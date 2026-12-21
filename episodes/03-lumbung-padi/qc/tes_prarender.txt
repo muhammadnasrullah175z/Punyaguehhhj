@@ -1,0 +1,73 @@
+LULUS R1 kamera
+  putaran maks 1.952°/frame (frame 990); batas 2°
+  38 framing; jarak terpendek 24 frame; batas 16
+  frame kamera 3024 / 3024
+LULUS R3 satu lelucon per kalimat
+  kata   0- 11 [O] Kamu melempar karung ke tumpukan; karung terakhir mendarat di puncak t
+  kata  12- 19 [P1m] Awan gelap, hujan turun deras; karung berubah gelap basah; Kamu mering
+  kata  20- 29 [P1s] Empat tiang ditancapkan dan atap alang-alang dijatuhkan di atasnya; hu
+  kata  30- 37 [P2m] Karung paling bawah menggelap dari bawah dan menyedot genangan; Kamu m
+  kata  38- 50 [P2s] Lantai papan dipasang; karung diangkat satu per satu ke lantai; galah 
+  kata  51- 66 [P3m] Seekor tikus memanjat tiang, lalu makan gabah sampai perutnya membulat
+  kata  67- 80 [P3s] Kamu memaku piringan kayu di ujung atas tiap tiang; tikus memanjat lag
+  kata  81- 88 [P4m] Hujan miring tertiup angin; cipratan tempias membasahi tepi lantai dan
+  kata  89- 99 [P4s] Atap datar dicopot, diganti atap "topi" melengkung turun melewati lant
+  kata 100-108 [P5m] Tiga burung pipit menyelinap lewat celah di bawah atap dan mematuki ga
+  kata 109-116 [P5s] Dinding anyaman bambu dipasang rapat; burung yang mau masuk memantul d
+  kata 117-124 [P6m] Kamu melempar karung ke lumbung, karung memantul dari dinding dan menj
+  kata 125-142 [P6s] Kamu menggergaji satu lubang kecil tinggi di ujung atap, memasang tang
+  kata 143-155 [P7m] Kamu memikul karung padi baru yang meneteskan air; bintik jamur hijau 
+  kata 156-168 [P7s] Gabah dihamparkan di tikar dan diratakan dengan garu; papan "≤14%" dit
+  kata 169-176 [P8m] Kolong di bawah lantai kosong dan teduh; seekor ayam masuk dan duduk n
+  kata 177-186 [P8s] Balai-balai bambu dipasang di kolong; Kamu melepas caping dan duduk; s
+  kata 187-194 [N] crane naik: lumbung utuh muncul di balik pohon kelapa
+  kata 195-201 [N] Crane naik memperlihatkan lumbung utuh (wide hero shot); di kata "jele
+  kata 202-207 [K1] Malam: Tetangga mengendap dengan karung kosong, memeluk tiang dan mema
+  kata 208-216 [K2] Kamu datang membawa obor, cahaya menyorot Tetangga yang tergantung ber
+  kata 217-217 [T] Kamu melambai dengan obor
+  kata 218-222 [T] Kamu melambai dengan obor; Tetangga masih berayun; kamera crane mundur
+  kata 223-224 [T] tikus di atas piringan membungkuk hormat; lumbung jadi siluet di bawah
+LULUS R5 tokoh tidak diam > 12 frame
+  kamu: diam terlama 0 frame (tidak pernah diam > 12 frame)
+  tetangga: diam terlama 0 frame (tidak pernah diam > 12 frame)
+LULUS R7 kepala tidak menembus objek
+  tidak ada tabrakan kepala (6048 frame-tokoh dicek)
+LULUS R9 masalah terlihat tepat waktu
+  P1m: lelucon f159 ≤ kata 'hujan' f169 ok
+  P2m: lelucon f422 ≤ kata 'menyedot' f430 ok
+  P3m: lelucon f652 ≤ kata 'tikus' f658 ok
+  P4m: lelucon f1013 ≤ kata 'hujannya' f1021 ok
+  P5m: lelucon f1303 ≤ kata 'burung' f1309 ok
+  P6m: lelucon f1558 ≤ kata 'memasukkan' f1576 ok
+  P7m: lelucon f1849 ≤ kata 'basah,' f1870 ok
+  P8m: lelucon f2146 ≤ kata 'kolong' f2152 ok
+LULUS R10 bagian benda konsisten
+  karung: f1–akhir
+  tiang: f283–akhir
+  atap_datar: f304–f1140, dilepas di versi 4: atap diganti: diperpanjang melengkung melewati lantai (alasan cerita: tempias)
+  lantai: f538–akhir
+  jelepreng: f910–akhir
+  atap_topi: f1142–akhir
+  dinding: f1423–akhir
+  lubang: f1660–akhir
+  tangga: f1630–f1965, dilepas di versi 7: padi dijemur di tikar sebelum masuk; tangga disimpan (hanya dipakai saat panen, alasan cerita)
+  tikar_jemur: f1996–akhir
+  balai: f2275–akhir
+LULUS R11 Tetangga Pengejek
+  Tetangga muncul di putaran [2, 4, 6, 7] dari 8
+  payoff: Malam: Tetangga mengendap dengan karung kosong, memeluk tiang dan memanjat; dalam jeda, ke
+  2 episode lain dicek; jenis payoff unik
+LULUS R12 durasi
+  ok    narasi mulai 0.1 s <= 0,5 s
+  ok    ekor 1.5 s di 1–2 s
+  ok    tiap jeda <= 2 s
+  ok    total jeda <= 10% narasi
+  ok    tanpa time-stretch
+  ok    total frame 3024 == 3024
+  ok    durasi >= 61 s (1830 frame)
+  ok    audio final 100.8000 s == video 100.8000 s
+LULUS R13 folder episode bersih
+  40 aset wajib dicek; modul impor: hanya stdlib/Blender
+
+9/9 tes pra-render lulus
+
