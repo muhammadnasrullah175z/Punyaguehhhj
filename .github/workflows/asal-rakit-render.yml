@@ -41,12 +41,10 @@ jobs:
           path: farm
           persist-credentials: false
 
-      - name: Ambil kode episode (repo privat, tidak disimpan)
+      - name: Ambil kode episode (salinan di branch asal-rakit-src)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: muhammadnasrullah175z/Asal-rakit
-          ref: ${{ inputs.sha }}
-          token: ${{ secrets.ASAL_RAKIT_TOKEN }}
+          ref: a2ad8dbb7ad8834d149d21a7ca4c43b9e01e81b0
           path: src
           persist-credentials: false
           lfs: false
